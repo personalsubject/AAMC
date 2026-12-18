@@ -4,455 +4,798 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b35">
-<title>অধ্যাপক আব্দুল মজিদ কলেজ</title>
+<title>অধ্যাপক আব্দুল মজিদ কলেজ — ম্যানেজমেন্ট পোর্টাল</title>
 <style>
 :root{
-  --bg:#f3f6fc;--card:#fff;--text:#18243a;--muted:#718096;
-  --primary:#164e9b;--secondary:#0c2c59;--accent:#16b99a;
-  --border:#e4eaf3;--shadow:0 12px 35px #12264a12;
+  --bg:#f3f6fc;--card:#fff;--text:#18243a;--muted:#64748b;
+  --primary:#164e9b;--secondary:#0c2c59;--accent:#0f9d7a;
+  --danger:#dc4b59;--warn:#d97706;--border:#e2e8f0;
+  --shadow:0 12px 30px rgba(18,38,74,.08);
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text)}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-header{background:linear-gradient(120deg,#101b35,#164e9b);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header{background:linear-gradient(120deg,#101b35,#164e9b);color:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:25px}
-.brand h2{font-size:18px;margin:0}
-.brand small{opacity:.75}
-nav{background:#fff;padding:12px 4%;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow);position:sticky;top:0;z-index:5}
-nav button{border:0;background:transparent;color:var(--text);padding:10px 13px;border-radius:9px}
-nav button:hover,nav button.active{background:#eaf2ff;color:var(--primary)}
-.container{max-width:1150px;margin:auto;padding:25px 18px}
-.hero{background:linear-gradient(120deg,#10264c,#1765b4);color:white;border-radius:22px;padding:45px 30px;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(25px,4vw,42px);margin:0 0 12px}
-.hero p{max-width:650px;line-height:1.8;color:#dceaff}
-.btn{border:0;border-radius:9px;padding:11px 17px;background:var(--primary);color:white;font-weight:600}
-.btn:hover{opacity:.9}
+.logo{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:24px}
+.brand h2{font-size:19px;margin:0}
+.brand small{opacity:.82}
+nav{background:#fff;padding:10px 4%;display:flex;gap:6px;flex-wrap:wrap;box-shadow:var(--shadow);position:sticky;top:0;z-index:20}
+nav button{border:0;background:transparent;color:var(--text);padding:9px 12px;border-radius:9px;font-size:14px}
+nav button:hover,nav button.active{background:#eaf2ff;color:var(--primary);font-weight:600}
+.container{max-width:1240px;margin:auto;padding:24px 16px}
+.hero{background:linear-gradient(120deg,#10264c,#1765b4);color:#fff;border-radius:20px;padding:36px 28px}
+.hero h1{font-size:clamp(24px,4vw,38px);margin:0 0 10px}
+.hero p{max-width:720px;line-height:1.75;color:#dceaff;margin:0 0 18px}
+.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--primary);color:#fff;font-weight:600;font-size:14px}
+.btn:hover{opacity:.92}
 .btn.green{background:var(--accent)}
 .btn.light{background:#eaf2ff;color:var(--primary)}
-.btn.red{background:#dc4b59}
+.btn.red{background:var(--danger)}
+.btn.warn{background:var(--warn)}
 .btn.dark{background:#17243b}
+.btn.sm{padding:6px 10px;font-size:12px}
 .section{display:none}
 .section.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;margin-top:22px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
 .card h3{margin-top:0}
-.stat{font-size:29px;font-weight:bold;color:var(--primary)}
-.muted{color:var(--muted);font-size:14px}
-h2.heading{font-size:25px;margin:10px 0 18px}
-input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;margin:7px 0 14px;background:white;color:#18243a}
-textarea{min-height:90px;resize:vertical}
-label{font-weight:600;font-size:14px}
-.form{max-width:600px}
-.notice{padding:14px;border-bottom:1px solid var(--border)}
-.notice:last-child{border:0}
-.notice strong{display:block;margin-bottom:5px}
-table{width:100%;border-collapse:collapse;min-width:550px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid var(--border);font-size:14px}
+.stat{font-size:26px;font-weight:700;color:var(--primary)}
+.muted{color:var(--muted);font-size:13px}
+h2.heading{font-size:24px;margin:4px 0 16px}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;margin:6px 0 12px;background:#fff;color:var(--text)}
+textarea{min-height:80px;resize:vertical}
+label{font-weight:600;font-size:13px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border);font-size:13.5px}
 th{background:#f3f7fd}
-.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:white}
-.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f8f2;color:#087e60;font-size:12px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-footer{text-align:center;padding:25px;color:var(--muted)}
-hr{border:0;border-top:1px solid var(--border);margin:20px 0}
-.empty{text-align:center;padding:25px;color:var(--muted)}
+.badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.badge.ok{background:#dcfce7;color:#166534}
+.badge.due{background:#fee2e2;color:#991b1b}
+.badge.info{background:#e0f2fe;color:#075985}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hidden{display:none!important}
-.small-btn{padding:7px 10px;font-size:12px}
-@media(max-width:600px){
- header{padding:15px}
- nav{position:static}
- nav button{font-size:13px;padding:8px}
- .hero{padding:30px 20px}
- .container{padding:18px 12px}
+.empty{text-align:center;padding:24px;color:var(--muted)}
+.id-card{width:340px;max-width:100%;border:2px solid var(--primary);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.id-head{background:linear-gradient(120deg,#101b35,#164e9b);color:#fff;padding:14px;text-align:center}
+.id-body{padding:16px;line-height:1.8;font-size:14px}
+.marksheet{border:1px solid var(--border);border-radius:14px;padding:18px;background:#fff;margin-top:14px}
+.print-box{margin-top:14px}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+
+@media print{
+  header,nav,footer,.no-print{display:none!important}
+  body{background:#fff}
+  .container{max-width:100%;padding:0}
+  .card,.id-card,.marksheet{box-shadow:none;border:1px solid #cbd5e1}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="brand">
-  <div class="logo">🎓</div>
-  <div>
-   <h2>অধ্যাপক আব্দুল মজিদ কলেজ</h2>
-   <small>রামচন্দ্রপুর, মুরাদনগর, কুমিল্লা | EIIN: 106061</small>
+  <div class="brand">
+    <div class="logo">🎓</div>
+    <div>
+      <h2>অধ্যাপক আব্দুল মজিদ কলেজ</h2>
+      <small>রামচন্দ্রপুর, মুরাদনগর, কুমিল্লা | EIIN: 106061</small>
+    </div>
   </div>
- </div>
- <div><span class="tag">কলেজ পোর্টাল</span></div>
+  <div class="actions no-print">
+    <span class="badge info" id="sessionBadge">অতিথি মোড</span>
+    <button class="btn light sm" onclick="window.print()">🖨️ PDF / প্রিন্ট</button>
+  </div>
 </header>
 
-<nav id="navigation">
- <button class="active" onclick="showPage('home',this)">হোম</button>
- <button onclick="showPage('notices',this)">নোটিশ</button>
- <button onclick="showPage('admission',this)">ভর্তি আবেদন</button>
- <button onclick="showPage('teachers',this)">শিক্ষকমণ্ডলী</button>
- <button onclick="showPage('results',this)">রেজাল্ট</button>
- <button onclick="showPage('student',this)">শিক্ষার্থী লগইন</button>
- <button onclick="showPage('staff',this)">স্টাফ</button>
- <button onclick="showPage('admin',this)">অ্যাডমিন</button>
- <button onclick="showPage('moderator',this)">মডারেটর</button>
- <button onclick="showPage('developer',this)">Developer</button>
+<nav id="navigation" class="no-print">
+  <button class="active" onclick="showPage('home',this)">হোম</button>
+  <button onclick="showPage('students',this)">শিক্ষার্থী ও আইডি কার্ড</button>
+  <button onclick="showPage('fees',this)">বেতন ও বকেয়া</button>
+  <button onclick="showPage('salaries',this)">শিক্ষক ও স্টাফ বেতন</button>
+  <button onclick="showPage('expenses',this)">খরচের খাত</button>
+  <button onclick="showPage('results',this)">রেজাল্ট ও কার্ড</button>
+  <button onclick="showPage('guardians',this)">অভিভাবক তালিকা</button>
+  <button onclick="showPage('notices',this)">নোটিশ ও ভর্তি</button>
+  <button onclick="showPage('portal',this)">লগইন পোর্টাল</button>
 </nav>
 
 <main class="container">
 
-<section id="home" class="section active">
- <div class="hero">
-  <h1>স্বাগতম আমাদের কলেজে</h1>
-  <p>শিক্ষা, শৃঙ্খলা ও নৈতিকতার সমন্বয়ে একটি আধুনিক শিক্ষাপ্রতিষ্ঠান। আমাদের কলেজের ভর্তি, নোটিশ, ফলাফল এবং প্রয়োজনীয় তথ্য এখন এক জায়গায়।</p>
-  <button class="btn green" onclick="showPage('admission')">অনলাইন ভর্তি আবেদন</button>
-  <button class="btn light" onclick="showPage('notices')">সর্বশেষ নোটিশ</button>
- </div>
- <div class="grid">
-  <div class="card"><div class="stat" id="totalStudents">0</div><p class="muted">আবেদনকারী শিক্ষার্থী</p></div>
-  <div class="card"><div class="stat" id="totalNotices">0</div><p class="muted">প্রকাশিত নোটিশ</p></div>
-  <div class="card"><div class="stat">106061</div><p class="muted">কলেজ EIIN</p></div>
-  <div class="card"><div class="stat">২০২৬</div><p class="muted">শিক্ষাবর্ষ</p></div>
- </div>
- <div class="grid">
-  <div class="card"><h3>📢 সর্বশেষ নোটিশ</h3><div id="homeNotices"></div></div>
-  <div class="card"><h3>📚 ভর্তি তথ্য</h3><p class="muted">ভর্তি সংক্রান্ত তথ্য জানতে অনলাইন আবেদন পেজ ব্যবহার করুন। আবেদন করার আগে প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।</p><button class="btn" onclick="showPage('admission')">আবেদন করুন</button></div>
- </div>
-</section>
+  <!-- HOME -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <h1>সমন্বিত কলেজ ম্যানেজমেন্ট সিস্টেম</h1>
+      <p>শিক্ষার্থীদের আইডি কার্ড, বেতন ও বকেয়ার PDF লিস্ট, শিক্ষক-কর্মচারীদের বেতন, প্রাতিষ্ঠানিক খরচের খাত, বিষয়ভিত্তিক রেজাল্ট কার্ড এবং অভিভাবক তালিকা—সবকিছু এক প্ল্যাটফর্মে।</p>
+      <div class="actions">
+        <button class="btn green" onclick="openTab('students')">আইডি কার্ড দেখুন</button>
+        <button class="btn light" onclick="openTab('fees')">বকেয়া তালিকা</button>
+        <button class="btn warn" onclick="openTab('portal')">অ্যাডমিন / মডারেটর লগইন</button>
+      </div>
+    </div>
 
-<section id="notices" class="section">
- <h2 class="heading">কলেজ নোটিশ বোর্ড</h2>
- <div class="card" id="noticeList"></div>
-</section>
+    <div class="grid">
+      <div class="card"><div class="stat" id="kpiStudents">0</div><div class="muted">মোট শিক্ষার্থী</div></div>
+      <div class="card"><div class="stat" id="kpiDue">৳0</div><div class="muted">মোট বকেয়া বেতন</div></div>
+      <div class="card"><div class="stat" id="kpiSalary">৳0</div><div class="muted">শিক্ষক ও স্টাফ বেতন</div></div>
+      <div class="card"><div class="stat" id="kpiExpense">৳0</div><div class="muted">মোট প্রাতিষ্ঠানিক খরচ</div></div>
+    </div>
 
-<section id="admission" class="section">
- <h2 class="heading">অনলাইন ভর্তি আবেদন</h2>
- <div class="card form">
-  <p class="muted">নিচের ফর্মে সঠিক তথ্য দিয়ে আবেদন জমা দিন। এটি বর্তমানে ডেমো আবেদন ব্যবস্থা।</p>
-  <form id="admissionForm">
-   <label>শিক্ষার্থীর নাম</label><input name="name" required placeholder="সম্পূর্ণ নাম">
-   <label>পিতার নাম</label><input name="father" required>
-   <label>মাতার নাম</label><input name="mother" required>
-   <label>মোবাইল নম্বর</label><input name="phone" required type="tel">
-   <label>জন্ম তারিখ</label><input name="dob" type="date" required>
-   <label>পূর্ববর্তী প্রতিষ্ঠানের নাম</label><input name="school" required>
-   <label>বিভাগ</label><select name="group"><option>বিজ্ঞান</option><option>মানবিক</option><option>ব্যবসায় শিক্ষা</option></select>
-   <label>SSC / সমমান GPA</label><input name="gpa" type="number" min="0" max="5" step=".01" required>
-   <label>ঠিকানা</label><textarea name="address" required></textarea>
-   <button class="btn green" type="submit">আবেদন জমা দিন</button>
-  </form>
-  <div id="admissionMessage"></div>
- </div>
-</section>
+    <div class="grid-2">
+      <div class="card">
+        <h3>📢 সর্বশেষ নোটিশ</h3>
+        <div id="homeNotices"></div>
+      </div>
+      <div class="card">
+        <h3>📊 আর্থিক সারসংক্ষেপ</h3>
+        <div id="financeSummary"></div>
+      </div>
+    </div>
+  </section>
 
-<section id="teachers" class="section">
- <h2 class="heading">শিক্ষকমণ্ডলী</h2>
- <div class="grid" id="teacherList"></div>
-</section>
+  <!-- STUDENTS & AUTO ID CARD -->
+  <section id="students" class="section">
+    <h2 class="heading">শিক্ষার্থী তালিকা ও অটো আইডি কার্ড</h2>
+    <div class="grid-2 no-print">
+      <div class="card">
+        <h3>নতুন শিক্ষার্থী যুক্ত করুন</h3>
+        <label>নাম</label><input id="stName" placeholder="যেমন: রাফি আহমেদ">
+        <label>রোল</label><input id="stRoll" placeholder="যেমন: 101">
+        <label>শ্রেণি / বর্ষ</label>
+        <select id="stClass">
+          <option>একাদশ</option>
+          <option>দ্বাদশ</option>
+          <option>ডিগ্রি ১ম বর্ষ</option>
+          <option>ডিগ্রি ২য় বর্ষ</option>
+        </select>
+        <label>বিভাগ</label>
+        <select id="stGroup">
+          <option>বিজ্ঞান</option>
+          <option>মানবিক</option>
+          <option>ব্যবসায় শিক্ষা</option>
+        </select>
+        <label>অভিভাবকের নাম</label><input id="stGuardian" placeholder="পিতা/মাতার নাম">
+        <label>মোবাইল নম্বর</label><input id="stPhone" placeholder="01XXXXXXXXX">
+        <label>মাসিক বেতন (৳)</label><input id="stFee" type="number" value="1200">
+        <button class="btn green" onclick="addStudent()">শিক্ষার্থী সংরক্ষণ</button>
+      </div>
+      <div class="card">
+        <h3>অটো আইডি কার্ড প্রিভিউ</h3>
+        <p class="muted">নিচের তালিকা থেকে যেকোনো শিক্ষার্থীর নামের পাশে <strong>আইডি কার্ড</strong> চাপুন।</p>
+        <div id="idCardPreview" class="print-box"></div>
+      </div>
+    </div>
 
-<section id="results" class="section">
- <h2 class="heading">পরীক্ষার ফলাফল</h2>
- <div class="card form">
-  <p class="muted">শিক্ষার্থীর রোল ও পরীক্ষার তথ্য দিয়ে ফলাফল অনুসন্ধান করুন।</p>
-  <input id="resultRoll" placeholder="রোল নম্বর">
-  <select id="resultExam"><option>বার্ষিক পরীক্ষা</option><option>অর্ধবার্ষিক পরীক্ষা</option><option>নির্বাচনী পরীক্ষা</option></select>
-  <button class="btn" onclick="searchResult()">ফলাফল দেখুন</button>
-  <div id="resultOutput"></div>
- </div>
-</section>
+    <div class="card">
+      <div class="actions" style="justify-content:space-between;margin-bottom:12px">
+        <h3 style="margin:0">শিক্ষার্থী রেজিস্টার</h3>
+        <input id="stSearch" placeholder="নাম বা রোল দিয়ে খুঁজুন..." oninput="renderAll()" style="max-width:260px;margin:0">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>রোল</th><th>নাম</th><th>শ্রেণি</th><th>বিভাগ</th><th>মোবাইল</th><th>অ্যাকশন</th></tr>
+          </thead>
+          <tbody id="studentRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-<section id="student" class="section">
- <h2 class="heading">শিক্ষার্থী লগইন</h2>
- <div class="card form">
-  <label>Student ID</label><input id="studentId" placeholder="আপনার Student ID">
-  <button class="btn" onclick="studentLogin()">লগইন</button>
-  <div id="studentOutput"></div>
- </div>
-</section>
+  <!-- FEES & DUE PDF -->
+  <section id="fees" class="section">
+    <h2 class="heading">বেতন ও বকেয়া ব্যবস্থাপনা</h2>
+    <div class="card no-print">
+      <h3>বেতন আদায় / আপডেট</h3>
+      <div class="grid">
+        <div><label>শিক্ষার্থী নির্বাচন</label><select id="feeStudentSelect"></select></div>
+        <div><label>মোট নির্ধারিত বেতন (৳)</label><input id="feeTotalInput" type="number"></div>
+        <div><label>পরিশোধিত বেতন (৳)</label><input id="feePaidInput" type="number"></div>
+      </div>
+      <div class="actions">
+        <button class="btn green" onclick="updateFee()">হিসাব আপডেট করুন</button>
+        <button class="btn red" onclick="printDueReport()">📄 বকেয়া তালিকা PDF/প্রিন্ট</button>
+      </div>
+    </div>
 
-<section id="staff" class="section">
- <h2 class="heading">কলেজ স্টাফ</h2>
- <div class="card"><p>কলেজের কর্মকর্তা ও কর্মচারীদের তথ্য এখানে প্রকাশ করা যাবে।</p><div id="staffList"></div></div>
-</section>
+    <div class="card">
+      <h3>বেতন ও বকেয়ার তালিকা</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>নাম</th><th>শ্রেণি</th><th>মোট বেতন</th><th>পরিশোধ</th><th>বকেয়া</th><th>স্ট্যাটাস</th><th>দ্রুত অ্যাকশন</th></tr>
+          </thead>
+          <tbody id="feeRows"></tbody>
+        </table>
+      </div>
+      <div id="dueReportBox" class="print-box"></div>
+    </div>
+  </section>
 
-<section id="admin" class="section">
- <h2 class="heading">Admin Panel</h2>
- <div id="adminLogin" class="card form">
-  <label>Admin Username</label><input id="adminUser" placeholder="Username">
-  <label>Password</label><input id="adminPass" type="password">
-  <button class="btn" onclick="login('admin')">লগইন</button>
-  <p class="muted">অ্যাডমিন অ্যাকাউন্ট Developer তৈরি করবেন।</p>
- </div>
- <div id="adminPanel" class="hidden">
-  <div class="grid">
-   <div class="card"><div class="stat" id="adminStudentCount">0</div>আবেদন</div>
-   <div class="card"><div class="stat" id="adminNoticeCount">0</div>নোটিশ</div>
-  </div>
-  <div class="card">
-   <h3>আবেদন ব্যবস্থাপনা</h3>
-   <div class="table-wrap"><table><thead><tr><th>ID</th><th>নাম</th><th>মোবাইল</th><th>বিভাগ</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody id="adminStudents"></tbody></table></div>
-  </div>
-  <div class="grid">
-   <div class="card">
-    <h3>নতুন নোটিশ প্রকাশ</h3>
-    <input id="newNoticeTitle" placeholder="নোটিশের শিরোনাম">
-    <textarea id="newNoticeBody" placeholder="নোটিশের বিস্তারিত"></textarea>
-    <button class="btn green" onclick="addNotice()">প্রকাশ করুন</button>
-   </div>
-   <div class="card">
-    <h3>ফলাফল যোগ করুন</h3>
-    <input id="newResultRoll" placeholder="রোল নম্বর">
-    <input id="newResultName" placeholder="শিক্ষার্থীর নাম">
-    <input id="newResultGpa" placeholder="GPA">
-    <button class="btn" onclick="addResult()">ফলাফল সংরক্ষণ</button>
-   </div>
-  </div>
-  <button class="btn red" onclick="logout('admin')">লগআউট</button>
- </div>
-</section>
+  <!-- TEACHER & STAFF SALARIES -->
+  <section id="salaries" class="section">
+    <h2 class="heading">শিক্ষক ও কর্মচারী বেতন</h2>
+    <div class="grid-2 no-print">
+      <div class="card">
+        <h3>শিক্ষক / কর্মচারী যুক্ত করুন</h3>
+        <label>নাম</label><input id="empName" placeholder="যেমন: মো. করিম উদ্দিন">
+        <label>ক্যাটাগরি</label>
+        <select id="empType">
+          <option value="শিক্ষক">শিক্ষক</option>
+          <option value="কর্মচারী">কর্মচারী</option>
+        </select>
+        <label>পদবি / বিষয়</label><input id="empRole" placeholder="যেমন: প্রভাষক (পদার্থবিজ্ঞান) বা অফিস সহকারী">
+        <label>মাসিক বেতন (৳)</label><input id="empSalary" type="number" value="32000">
+        <label>পরিশোধ অবস্থা</label>
+        <select id="empStatus">
+          <option value="Paid">পরিশোধিত</option>
+          <option value="Due">বকেয়া</option>
+        </select>
+        <button class="btn green" onclick="addEmployee()">যুক্ত করুন</button>
+      </div>
+      <div class="card">
+        <h3>বেতন ফিল্টার ও রিপোর্ট</h3>
+        <label>ক্যাটাগরি ফিল্টার</label>
+        <select id="empFilter" onchange="renderAll()">
+          <option value="ALL">সকল শিক্ষক ও কর্মচারী</option>
+          <option value="শিক্ষক">শুধু শিক্ষক</option>
+          <option value="কর্মচারী">শুধু কর্মচারী</option>
+        </select>
+        <div class="actions">
+          <button class="btn" onclick="window.print()">📄 বেতন তালিকা PDF/প্রিন্ট</button>
+          <button class="btn light" onclick="exportCSV('salaries')">CSV ডাউনলোড</button>
+        </div>
+      </div>
+    </div>
 
-<section id="moderator" class="section">
- <h2 class="heading">Moderator Panel</h2>
- <div id="modLogin" class="card form">
-  <label>Moderator Username</label><input id="modUser">
-  <label>Password</label><input id="modPass" type="password">
-  <button class="btn" onclick="login('moderator')">লগইন</button>
- </div>
- <div id="modPanel" class="hidden">
-  <div class="card">
-   <h3>আবেদন তালিকা</h3>
-   <div class="table-wrap"><table><thead><tr><th>ID</th><th>নাম</th><th>বিভাগ</th><th>স্ট্যাটাস</th><th>পরিবর্তন</th></tr></thead><tbody id="modStudents"></tbody></table></div>
-  </div>
-  <button class="btn red" onclick="logout('moderator')">লগআউট</button>
- </div>
-</section>
+    <div class="card">
+      <h3>বেতন রেজিস্টার</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>নাম</th><th>ক্যাটাগরি</th><th>পদবি/বিষয়</th><th>বেতন (৳)</th><th>অবস্থা</th><th>অ্যাকশন</th></tr>
+          </thead>
+          <tbody id="salaryRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-<section id="developer" class="section">
- <h2 class="heading">⚙ Developer Control Center</h2>
- <div id="devLogin" class="card form">
-  <p class="muted">Developer-এর জন্য নির্ধারিত Demo Password দিয়ে প্রবেশ করুন।</p>
-  <label>Developer Password</label>
-  <input id="devPass" type="password" placeholder="Developer Password">
-  <button class="btn dark" onclick="developerLogin()">Developer Login</button>
- </div>
- <div id="devPanel" class="hidden">
-  <div class="grid">
-   <div class="card"><div class="stat" id="devStudents">0</div>মোট আবেদন</div>
-   <div class="card"><div class="stat" id="devUsers">0</div>মোট অ্যাকাউন্ট</div>
-   <div class="card"><div class="stat" id="devNotices">0</div>মোট নোটিশ</div>
-  </div>
-  <div class="grid">
-   <div class="card">
-    <h3>নতুন অ্যাকাউন্ট তৈরি</h3>
-    <label>নাম</label><input id="createName">
-    <label>Username</label><input id="createUsername">
-    <label>নতুন Password</label><input id="createPassword" type="password">
-    <label>Role</label><select id="createRole"><option value="admin">Admin</option><option value="moderator">Moderator</option></select>
-    <button class="btn green" onclick="createAccount()">অ্যাকাউন্ট তৈরি</button>
-   </div>
-   <div class="card">
-    <h3>Developer Password পরিবর্তন</h3>
-    <label>বর্তমান Password</label><input id="oldDevPass" type="password">
-    <label>নতুন Password</label><input id="newDevPass" type="password">
-    <label>নতুন Password আবার লিখুন</label><input id="confirmDevPass" type="password">
-    <button class="btn" onclick="changeDevPassword()">পাসওয়ার্ড পরিবর্তন</button>
-   </div>
-  </div>
-  <div class="card">
-   <h3>অ্যাকাউন্ট ব্যবস্থাপনা</h3>
-   <div class="table-wrap"><table><thead><tr><th>নাম</th><th>Username</th><th>Role</th><th>অ্যাকশন</th></tr></thead><tbody id="accountRows"></tbody></table></div>
-  </div>
-  <div class="card">
-   <h3>ওয়েবসাইট সেটিংস</h3>
-   <label>কলেজের নাম</label><input id="settingCollege">
-   <label>ঠিকানা</label><input id="settingAddress">
-   <button class="btn" onclick="saveSettings()">সেটিংস সংরক্ষণ</button>
-   <hr>
-   <h3>ডেটা ব্যবস্থাপনা</h3>
-   <p class="muted">এই ডেমোতে তথ্য এই ব্রাউজারে থাকবে। নিচের অপশন দিয়ে JSON ব্যাকআপ নেওয়া যাবে।</p>
-   <div class="actions">
-    <button class="btn light" onclick="exportData()">ডেটা Backup</button>
-    <button class="btn red" onclick="resetDemo()">ডেমো ডেটা রিসেট</button>
-   </div>
-  </div>
-  <button class="btn red" onclick="developerLogout()">Developer Logout</button>
- </div>
-</section>
+  <!-- EXPENSES -->
+  <section id="expenses" class="section">
+    <h2 class="heading">প্রাতিষ্ঠানিক খরচের খাত</h2>
+    <div class="card no-print">
+      <h3>নতুন খরচ এন্ট্রি</h3>
+      <div class="grid">
+        <div>
+          <label>খরচের খাত</label>
+          <select id="expCategory">
+            <option>বিদ্যুৎ বিল</option>
+            <option>ইন্টারনেট ও সার্ভার</option>
+            <option>স্টেশনারি ও কাগজ</option>
+            <option>রক্ষণাবেক্ষণ ও মেরামত</option>
+            <option>আপ্যায়ন ও অনুষ্ঠান</option>
+            <option>অন্যান্য</option>
+          </select>
+        </div>
+        <div><label>বিবরণ</label><input id="expNote" placeholder="যেমন: ডিসেম্বর মাসের বিল"></div>
+        <div><label>পরিমাণ (৳)</label><input id="expAmount" type="number"></div>
+      </div>
+      <div class="actions">
+        <button class="btn green" onclick="addExpense()">খরচ যোগ করুন</button>
+        <button class="btn light" onclick="exportCSV('expenses')">খরচের CSV ডাউনলোড</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>খরচের তালিকা</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>তারিখ</th><th>খাত</th><th>বিবরণ</th><th>পরিমাণ (৳)</th><th>অ্যাকশন</th></tr>
+          </thead>
+          <tbody id="expenseRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS & MARKSHEET -->
+  <section id="results" class="section">
+    <h2 class="heading">বিষয়ভিত্তিক রেজাল্ট ও মার্কশিট কার্ড</h2>
+    <div class="grid-2 no-print">
+      <div class="card">
+        <h3>রেজাল্ট এন্ট্রি করুন</h3>
+        <label>শিক্ষার্থী নির্বাচন</label><select id="resStudentSelect"></select>
+        <label>পরীক্ষার নাম</label>
+        <select id="resExam">
+          <option>বার্ষিক পরীক্ষা</option>
+          <option>অর্ধবার্ষিক পরীক্ষা</option>
+          <option>নির্বাচনী পরীক্ষা</option>
+        </select>
+        <label>বাংলা (১০০)</label><input id="mBangla" type="number" max="100" min="0" value="78">
+        <label>ইংরেজি (১০০)</label><input id="mEnglish" type="number" max="100" min="0" value="74">
+        <label>গণিত (১০০)</label><input id="mMath" type="number" max="100" min="0" value="85">
+        <label>আইসিটি (১০০)</label><input id="mIct" type="number" max="100" min="0" value="90">
+        <button class="btn green" onclick="saveResult()">রেজাল্ট সংরক্ষণ</button>
+      </div>
+      <div class="card">
+        <h3>শ্রেণিভিত্তিক রেজাল্ট ফিল্টার</h3>
+        <label>শ্রেণি নির্বাচন</label>
+        <select id="resClassFilter" onchange="renderAll()">
+          <option value="ALL">সকল শ্রেণি</option>
+          <option>একাদশ</option>
+          <option>দ্বাদশ</option>
+          <option>ডিগ্রি ১ম বর্ষ</option>
+          <option>ডিগ্রি ২য় বর্ষ</option>
+        </select>
+        <div id="marksheetPreview"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>রেজাল্ট তালিকা</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>রোল</th><th>নাম</th><th>শ্রেণি</th><th>পরীক্ষা</th><th>মোট</th><th>GPA</th><th>কার্ড</th></tr>
+          </thead>
+          <tbody id="resultRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUARDIANS -->
+  <section id="guardians" class="section">
+    <h2 class="heading">অভিভাবক তালিকা</h2>
+    <div class="card">
+      <div class="actions" style="justify-content:space-between;margin-bottom:12px">
+        <h3 style="margin:0">সকল শিক্ষার্থীর অভিভাবক</h3>
+        <button class="btn light sm no-print" onclick="exportCSV('guardians')">CSV ডাউনলোড</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>রোল</th><th>শিক্ষার্থী</th><th>শ্রেণি</th><th>অভিভাবকের নাম</th><th>মোবাইল</th><th>বকেয়া</th></tr>
+          </thead>
+          <tbody id="guardianRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTICES & ADMISSION -->
+  <section id="notices" class="section">
+    <h2 class="heading">নোটিশ বোর্ড ও অনলাইন ভর্তি</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>নতুন নোটিশ প্রকাশ</h3>
+        <label>শিরোনাম</label><input id="noticeTitle">
+        <label>বিস্তারিত</label><textarea id="noticeBody"></textarea>
+        <button class="btn green" onclick="addNotice()">প্রকাশ করুন</button>
+        <hr>
+        <div id="noticeList"></div>
+      </div>
+      <div class="card">
+        <h3>ভর্তি আবেদন (দ্রুত যুক্ত)</h3>
+        <label>শিক্ষার্থীর নাম</label><input id="admName">
+        <label>শ্রেণি</label><select id="admClass"><option>একাদশ</option><option>দ্বাদশ</option></select>
+        <label>বিভাগ</label><select id="admGroup"><option>বিজ্ঞান</option><option>মানবিক</option><option>ব্যবসায় শিক্ষা</option></select>
+        <label>অভিভাবক</label><input id="admGuardian">
+        <label>মোবাইল</label><input id="admPhone">
+        <button class="btn" onclick="submitAdmission()">আবেদন জমা দিন</button>
+        <div id="admMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGIN PORTAL -->
+  <section id="portal" class="section">
+    <h2 class="heading">রোল-বেসড লগইন ও ব্যাকআপ</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>অ্যাডমিন / মডারেটর / Developer লগইন</h3>
+        <label>Username</label><input id="loginUser" placeholder="admin অথবা mod">
+        <label>Password</label><input id="loginPass" type="password" placeholder="admin123 বা mod123">
+        <div class="actions">
+          <button class="btn" onclick="doLogin()">লগইন</button>
+          <button class="btn red" onclick="doLogout()">লগআউট</button>
+        </div>
+        <p class="muted" style="margin-top:10px">
+          ডেমো অ্যাকাউন্ট: Admin (<code>admin</code> / <code>admin123</code>), Moderator (<code>mod</code> / <code>mod123</code>), Developer (<code>dev</code> / <code>Nahid@2026</code>)
+        </p>
+      </div>
+      <div class="card">
+        <h3>ডেটা ব্যাকআপ ও রিসেট</h3>
+        <div class="actions">
+          <button class="btn green" onclick="exportJSON()">JSON ব্যাকআপ</button>
+          <button class="btn warn" onclick="resetDemo()">ডেমো রিসেট</button>
+        </div>
+        <label style="margin-top:14px;display:block">JSON ইমপোর্ট</label>
+        <input type="file" accept=".json" onchange="importJSON(event)">
+      </div>
+    </div>
+  </section>
 
 </main>
 
 <footer>
- © <span id="year"></span> অধ্যাপক আব্দুল মজিদ কলেজ | সকল স্বত্ব সংরক্ষিত
+  © <span id="year"></span> অধ্যাপক আব্দুল মজিদ কলেজ | EIIN: 106061
 </footer>
 
 <script>
-const KEY="amc_college_demo_v2";
+const STORAGE_KEY = "amc_full_portal_v1";
 
-const initial={
- students:[],notices:[
-  {title:"কলেজের ওয়েবসাইটে স্বাগতম",body:"আমাদের কলেজ পোর্টালে আপনাকে স্বাগতম। নিয়মিত নোটিশ দেখুন।",date:new Date().toLocaleDateString("bn-BD")}
- ],
- results:[],teachers:[],staff:[],accounts:[],settings:{
-  college:"অধ্যাপক আব্দুল মজিদ কলেজ",
-  address:"রামচন্দ্রপুর, মুরাদনগর, কুমিল্লা"
- }
+const DEFAULT_DB = {
+  session: { role: "Guest", user: "অতিথি" },
+  accounts: [
+    { user: "admin", pass: "admin123", role: "Admin" },
+    { user: "mod", pass: "mod123", role: "Moderator" },
+    { user: "dev", pass: "Nahid@2026", role: "Developer" }
+  ],
+  students: [
+    { id: "AMC2026001", roll: "101", name: "তানভীর হাসান", className: "একাদশ", group: "বিজ্ঞান", guardian: "মো. রফিকুল ইসলাম", phone: "01711000001", totalFee: 12000, paidFee: 8000 },
+    { id: "AMC2026002", roll: "102", name: "নুসরাত জাহান", className: "একাদশ", group: "মানবিক", guardian: "আবুল কালাম", phone: "01711000002", totalFee: 10000, paidFee: 10000 },
+    { id: "AMC2026003", roll: "201", name: "সাকিব আল মামুন", className: "দ্বাদশ", group: "ব্যবসায় শিক্ষা", guardian: "মফিজুর রহমান", phone: "01711000003", totalFee: 14000, paidFee: 6500 }
+  ],
+  employees: [
+    { id: 1, name: "অধ্যাপক মো. শহীদুল্লাহ", type: "শিক্ষক", role: "পদার্থবিজ্ঞান", salary: 42000, status: "Paid" },
+    { id: 2, name: "মোছা. সালমা বেগম", type: "শিক্ষক", role: "বাংলা", salary: 38000, status: "Due" },
+    { id: 3, name: "জাহাঙ্গীর আলম", type: "কর্মচারী", role: "অফিস সহকারী", salary: 18500, status: "Paid" }
+  ],
+  expenses: [
+    { id: 1, date: "2026-12-01", category: "বিদ্যুৎ বিল", note: "কলেজ ভবন", amount: 9500 },
+    { id: 2, date: "2026-12-05", category: "স্টেশনারি ও কাগজ", note: "পরীক্ষার খাতা ও প্রিন্টার", amount: 4200 }
+  ],
+  results: [
+    { studentId: "AMC2026001", exam: "বার্ষিক পরীক্ষা", subjects: { বাংলা: 80, ইংরেজি: 76, গণিত: 88, আইসিটি: 92 } },
+    { studentId: "AMC2026002", exam: "বার্ষিক পরীক্ষা", subjects: { বাংলা: 84, ইংরেজি: 72, গণিত: 70, আইসিটি: 85 } }
+  ],
+  notices: [
+    { title: "বার্ষিক পরীক্ষার ফলাফল প্রকাশ", body: "সকল বিভাগের মার্কশিট কার্ড রেজাল্ট ট্যাবে দেখা যাচ্ছে।", date: "2026-12-18" }
+  ]
 };
 
-function loadData(){
- try{return {...structuredClone(initial),...JSON.parse(localStorage.getItem(KEY)||"{}")}}
- catch(e){return structuredClone(initial)}
+function loadDB() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    return raw ? { ...structuredClone(DEFAULT_DB), ...raw } : structuredClone(DEFAULT_DB);
+  } catch {
+    return structuredClone(DEFAULT_DB);
+  }
 }
-let db=loadData();
-function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
-function id(){return "AMC"+Date.now().toString().slice(-7)}
-function escapeHTML(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let db = loadDB();
+function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); renderAll(); }
+function esc(v) { return String(v ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+function money(n) { return "৳" + Number(n || 0).toLocaleString("bn-BD"); }
+
+function showPage(id, btn) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
 }
-function showPage(page,button){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- document.getElementById(page).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- window.scrollTo(0,0);
- renderAll();
-}
-function msg(el,text,color="green"){
- document.getElementById(el).innerHTML=`<p style="color:${color};font-weight:bold">${escapeHTML(text)}</p>`;
+function openTab(id) {
+  const idx = ["home","students","fees","salaries","expenses","results","guardians","notices","portal"].indexOf(id);
+  const btns = document.querySelectorAll("nav button");
+  showPage(id, btns[idx]);
 }
 
-document.getElementById("admissionForm").addEventListener("submit",e=>{
- e.preventDefault();
- const f=new FormData(e.target);
- const s=Object.fromEntries(f.entries());
- s.id=id();s.status="Pending";s.created=new Date().toLocaleDateString("bn-BD");
- db.students.push(s);save();e.target.reset();
- msg("admissionMessage","আবেদন গ্রহণ করা হয়েছে। আপনার Application ID: "+s.id);
-});
+function addStudent() {
+  const name = stName.value.trim();
+  const roll = stRoll.value.trim();
+  if (!name || !roll) return alert("নাম ও রোল দিন।");
+  const fee = Number(stFee.value || 1200) * 12;
+  const student = {
+    id: "AMC2026" + String(Date.now()).slice(-4),
+    roll, name,
+    className: stClass.value,
+    group: stGroup.value,
+    guardian: stGuardian.value.trim() || "অভিভাবক",
+    phone: stPhone.value.trim() || "N/A",
+    totalFee: fee,
+    paidFee: 0
+  };
+  db.students.push(student);
+  saveDB();
+  renderIdCard(student.id);
+  stName.value = stRoll.value = stGuardian.value = stPhone.value = "";
+}
 
-function renderAll(){
- document.getElementById("totalStudents").textContent=db.students.length;
- document.getElementById("totalNotices").textContent=db.notices.length;
- document.getElementById("adminStudentCount").textContent=db.students.length;
- document.getElementById("adminNoticeCount").textContent=db.notices.length;
- document.getElementById("devStudents").textContent=db.students.length;
- document.getElementById("devUsers").textContent=db.accounts.length;
- document.getElementById("devNotices").textContent=db.notices.length;
+function renderIdCard(studentId) {
+  const s = db.students.find(x => x.id === studentId) || db.students[0];
+  if (!s) { idCardPreview.innerHTML = '<div class="empty">কোনো শিক্ষার্থী নেই।</div>'; return; }
+  const due = Math.max(0, s.totalFee - s.paidFee);
+  idCardPreview.innerHTML = `
+    <div class="id-card">
+      <div class="id-head">
+        <strong>অধ্যাপক আব্দুল মজিদ কলেজ</strong><br>
+        <small>EIIN: 106061 • Student ID Card</small>
+      </div>
+      <div class="id-body">
+        <div><strong>নাম:</strong> ${esc(s.name)}</div>
+        <div><strong>ID:</strong> ${esc(s.id)} | <strong>রোল:</strong> ${esc(s.roll)}</div>
+        <div><strong>শ্রেণি:</strong> ${esc(s.className)} (${esc(s.group)})</div>
+        <div><strong>অভিভাবক:</strong> ${esc(s.guardian)}</div>
+        <div><strong>ফোন:</strong> ${esc(s.phone)}</div>
+        <div><strong>বকেয়া অবস্থা:</strong> ${due > 0 ? `<span class="badge due">${money(due)} বকেয়া</span>` : `<span class="badge ok">পরিশোধিত</span>`}</div>
+      </div>
+    </div>
+  `;
+}
 
- const noticeHTML=db.notices.map(n=>`<div class="notice"><strong>${escapeHTML(n.title)}</strong><span class="muted">${escapeHTML(n.date||"")}</span><p>${escapeHTML(n.body)}</p></div>`).join("")||'<div class="empty">এখনো কোনো নোটিশ নেই।</div>';
- document.getElementById("noticeList").innerHTML=noticeHTML;
- document.getElementById("homeNotices").innerHTML=db.notices.slice(-3).reverse().map(n=>`<div class="notice"><strong>${escapeHTML(n.title)}</strong><p class="muted">${escapeHTML(n.date||"")}</p></div>`).join("")||'<p class="empty">কোনো নোটিশ নেই।</p>';
+function updateFee() {
+  const s = db.students.find(x => x.id === feeStudentSelect.value);
+  if (!s) return;
+  s.totalFee = Math.max(0, Number(feeTotalInput.value || 0));
+  s.paidFee = Math.max(0, Number(feePaidInput.value || 0));
+  saveDB();
+  alert("বেতনের হিসাব আপডেট হয়েছে।");
+}
 
- document.getElementById("adminStudents").innerHTML=db.students.map(s=>`<tr><td>${escapeHTML(s.id)}</td><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.phone)}</td><td>${escapeHTML(s.group)}</td><td>${escapeHTML(s.status)}</td><td><button class="btn small-btn" onclick="changeStatus('${s.id}')">স্ট্যাটাস</button></td></tr>`).join("");
- document.getElementById("modStudents").innerHTML=db.students.map(s=>`<tr><td>${escapeHTML(s.id)}</td><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.group)}</td><td>${escapeHTML(s.status)}</td><td><button class="btn small-btn" onclick="changeStatus('${s.id}')">পরিবর্তন</button></td></tr>`).join("");
- document.getElementById("accountRows").innerHTML=db.accounts.map((a,i)=>`<tr><td>${escapeHTML(a.name)}</td><td>${escapeHTML(a.username)}</td><td>${escapeHTML(a.role)}</td><td><button class="btn red small-btn" onclick="deleteAccount(${i})">মুছুন</button> <button class="btn light small-btn" onclick="resetAccountPassword(${i})">Password Reset</button></td></tr>`).join("");
- document.getElementById("teacherList").innerHTML=db.teachers.length?db.teachers.map(t=>`<div class="card"><h3>${escapeHTML(t.name)}</h3><p>${escapeHTML(t.subject)}</p></div>`).join(""):'<div class="card">শিক্ষকদের তথ্য Developer/Admin যোগ করতে পারবেন।</div>';
- document.getElementById("staffList").innerHTML=db.staff.map(t=>`<p>${escapeHTML(t.name)} — ${escapeHTML(t.role)}</p>`).join("")||"স্টাফের তথ্য এখনো যোগ করা হয়নি।";
- document.getElementById("settingCollege").value=db.settings.college;
- document.getElementById("settingAddress").value=db.settings.address;
- document.querySelector("header h2").textContent=db.settings.college;
- document.querySelector(".brand small").textContent=db.settings.address+" | EIIN: 106061";
+function quickPay(id) {
+  const s = db.students.find(x => x.id === id);
+  if (!s) return;
+  s.paidFee = s.totalFee;
+  saveDB();
 }
-function addNotice(){
- const title=document.getElementById("newNoticeTitle").value.trim();
- const body=document.getElementById("newNoticeBody").value.trim();
- if(!title||!body)return alert("শিরোনাম ও বিস্তারিত লিখুন।");
- db.notices.push({title,body,date:new Date().toLocaleDateString("bn-BD")});
- save();document.getElementById("newNoticeTitle").value="";document.getElementById("newNoticeBody").value="";
- alert("নোটিশ প্রকাশ হয়েছে।");
+
+function printDueReport() {
+  const dues = db.students.filter(s => s.totalFee > s.paidFee);
+  dueReportBox.innerHTML = `
+    <div class="marksheet">
+      <h4>বকেয়া শিক্ষার্থীর তালিকা (PDF/Print Ready)</h4>
+      ${dues.length ? `<ul>${dues.map(s => `<li>${esc(s.name)} (রোল: ${esc(s.roll)}, ${esc(s.className)}) — বকেয়া: <strong>${money(s.totalFee - s.paidFee)}</strong></li>`).join("")}</ul>` : "<p>কোনো বকেয়া নেই।</p>"}
+    </div>
+  `;
+  window.print();
 }
-function changeStatus(studentId){
- const s=db.students.find(x=>x.id===studentId);if(!s)return;
- const choices=["Pending","Approved","Rejected","Inactive","Active"];
- const next=choices[(choices.indexOf(s.status)+1)%choices.length];
- s.status=next;save();
+
+function addEmployee() {
+  const name = empName.value.trim();
+  if (!name) return alert("নাম দিন।");
+  db.employees.push({
+    id: Date.now(),
+    name,
+    type: empType.value,
+    role: empRole.value.trim() || empType.value,
+    salary: Number(empSalary.value || 0),
+    status: empStatus.value
+  });
+  saveDB();
+  empName.value = empRole.value = "";
 }
-function addResult(){
- const roll=document.getElementById("newResultRoll").value.trim();
- const name=document.getElementById("newResultName").value.trim();
- const gpa=document.getElementById("newResultGpa").value.trim();
- if(!roll||!name||!gpa)return alert("সব তথ্য পূরণ করুন।");
- db.results=db.results.filter(r=>r.roll!==roll);
- db.results.push({roll,name,gpa,exam:"বার্ষিক পরীক্ষা"});
- save();alert("ফলাফল সংরক্ষণ হয়েছে।");
+
+function toggleEmpStatus(id) {
+  const e = db.employees.find(x => x.id === id);
+  if (!e) return;
+  e.status = e.status === "Paid" ? "Due" : "Paid";
+  saveDB();
 }
-function searchResult(){
- const roll=document.getElementById("resultRoll").value.trim();
- const r=db.results.find(x=>x.roll===roll);
- document.getElementById("resultOutput").innerHTML=r?`<div class="card"><h3>${escapeHTML(r.name)}</h3><p>রোল: ${escapeHTML(r.roll)}</p><h2>GPA: ${escapeHTML(r.gpa)}</h2></div>`:'<p class="muted">কোনো ফলাফল পাওয়া যায়নি।</p>';
+
+function addExpense() {
+  const amount = Number(expAmount.value || 0);
+  if (amount <= 0) return alert("সঠিক পরিমাণ দিন।");
+  db.expenses.push({
+    id: Date.now(),
+    date: new Date().toISOString().slice(0,10),
+    category: expCategory.value,
+    note: expNote.value.trim() || "-",
+    amount
+  });
+  saveDB();
+  expNote.value = expAmount.value = "";
 }
-function studentLogin(){
- const sid=document.getElementById("studentId").value.trim();
- const s=db.students.find(x=>x.id===sid);
- document.getElementById("studentOutput").innerHTML=s?`<div class="card"><h3>${escapeHTML(s.name)}</h3><p>Application ID: ${escapeHTML(s.id)}</p><p>বিভাগ: ${escapeHTML(s.group)}</p><p>স্ট্যাটাস: ${escapeHTML(s.status)}</p></div>`:'<p class="muted">তথ্য পাওয়া যায়নি।</p>';
+
+function calcGPA(avg) {
+  if (avg >= 80) return "5.00";
+  if (avg >= 70) return "4.00";
+  if (avg >= 60) return "3.50";
+  if (avg >= 50) return "3.00";
+  if (avg >= 40) return "2.00";
+  return "0.00";
 }
-function login(role){
- const u=document.getElementById(role==="admin"?"adminUser":"modUser").value.trim();
- const p=document.getElementById(role==="admin"?"adminPass":"modPass").value;
- const a=db.accounts.find(x=>x.username===u&&x.password===p&&x.role===role);
- if(!a)return alert("লগইন তথ্য সঠিক নয়।");
- document.getElementById(role==="admin"?"adminLogin":"modLogin").classList.add("hidden");
- document.getElementById(role==="admin"?"adminPanel":"modPanel").classList.remove("hidden");
- renderAll();
+
+function saveResult() {
+  const studentId = resStudentSelect.value;
+  if (!studentId) return;
+  const subjects = {
+    বাংলা: Number(mBangla.value || 0),
+    ইংরেজি: Number(mEnglish.value || 0),
+    গণিত: Number(mMath.value || 0),
+    আইসিটি: Number(mIct.value || 0)
+  };
+  db.results = db.results.filter(r => !(r.studentId === studentId && r.exam === resExam.value));
+  db.results.push({ studentId, exam: resExam.value, subjects });
+  saveDB();
+  renderMarksheet(studentId, resExam.value);
 }
-function logout(role){
- document.getElementById(role==="admin"?"adminLogin":"modLogin").classList.remove("hidden");
- document.getElementById(role==="admin"?"adminPanel":"modPanel").classList.add("hidden");
+
+function renderMarksheet(studentId, exam) {
+  const s = db.students.find(x => x.id === studentId);
+  const r = db.results.find(x => x.studentId === studentId && (!exam || x.exam === exam)) || db.results.find(x => x.studentId === studentId);
+  if (!s || !r) { marksheetPreview.innerHTML = ""; return; }
+  const vals = Object.values(r.subjects);
+  const total = vals.reduce((a,b) => a + b, 0);
+  const gpa = calcGPA(total / vals.length);
+  marksheetPreview.innerHTML = `
+    <div class="marksheet">
+      <strong>${esc(s.name)}</strong> (রোল: ${esc(s.roll)}, ${esc(s.className)}) — <em>${esc(r.exam)}</em>
+      <ul>${Object.entries(r.subjects).map(([sub, mark]) => `<li>${esc(sub)}: <strong>${mark}</strong></li>`).join("")}</ul>
+      <div>মোট নম্বর: <strong>${total}</strong> | GPA: <strong>${gpa}</strong></div>
+    </div>
+  `;
 }
-function developerLogin(){
- if(document.getElementById("devPass").value!==getDevPassword())return alert("Developer Password সঠিক নয়।");
- document.getElementById("devLogin").classList.add("hidden");
- document.getElementById("devPanel").classList.remove("hidden");
- renderAll();
+
+function addNotice() {
+  if (!noticeTitle.value.trim() || !noticeBody.value.trim()) return alert("শিরোনাম ও বিবরণ দিন।");
+  db.notices.unshift({ title: noticeTitle.value.trim(), body: noticeBody.value.trim(), date: new Date().toLocaleDateString("bn-BD") });
+  saveDB();
+  noticeTitle.value = noticeBody.value = "";
 }
-function getDevPassword(){return localStorage.getItem("amc_dev_password")||"Nahid@2026"}
-function developerLogout(){
- document.getElementById("devPanel").classList.add("hidden");
- document.getElementById("devLogin").classList.remove("hidden");
- document.getElementById("devPass").value="";
+
+function submitAdmission() {
+  if (!admName.value.trim()) return alert("শিক্ষার্থীর নাম দিন।");
+  db.students.push({
+    id: "AMC2026" + String(Date.now()).slice(-4),
+    roll: String(100 + db.students.length + 1),
+    name: admName.value.trim(),
+    className: admClass.value,
+    group: admGroup.value,
+    guardian: admGuardian.value.trim() || "অভিভাবক",
+    phone: admPhone.value.trim() || "N/A",
+    totalFee: 12000,
+    paidFee: 0
+  });
+  saveDB();
+  admMsg.innerHTML = '<p style="color:green;font-weight:700">আবেদন সফলভাবে যুক্ত হয়েছে।</p>';
+  admName.value = admGuardian.value = admPhone.value = "";
 }
-function createAccount(){
- const name=document.getElementById("createName").value.trim();
- const username=document.getElementById("createUsername").value.trim();
- const password=document.getElementById("createPassword").value;
- const role=document.getElementById("createRole").value;
- if(!name||!username||password.length<6)return alert("নাম, Username ও অন্তত ৬ অক্ষরের Password দিন।");
- if(db.accounts.some(a=>a.username===username))return alert("এই Username আগে থেকেই আছে।");
- db.accounts.push({name,username,password,role});save();
- ["createName","createUsername","createPassword"].forEach(x=>document.getElementById(x).value="");
- alert("অ্যাকাউন্ট তৈরি হয়েছে।");
+
+function doLogin() {
+  const acc = db.accounts.find(a => a.user === loginUser.value.trim() && a.pass === loginPass.value);
+  if (!acc) return alert("ভুল ইউজারনেম বা পাসওয়ার্ড।");
+  db.session = { role: acc.role, user: acc.user };
+  saveDB();
+  alert(`${acc.role} হিসেবে লগইন সফল হয়েছে।`);
 }
-function deleteAccount(i){
- if(!confirm("এই অ্যাকাউন্টটি মুছে ফেলবেন?"))return;
- db.accounts.splice(i,1);save();
+function doLogout() {
+  db.session = { role: "Guest", user: "অতিথি" };
+  saveDB();
 }
-function resetAccountPassword(i){
- const p=prompt("নতুন Password লিখুন (অন্তত ৬ অক্ষর):");
- if(!p||p.length<6)return alert("সঠিক Password দিন।");
- db.accounts[i].password=p;save();alert("Password পরিবর্তন হয়েছে।");
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "amc-backup.json";
+  a.click();
 }
-function changeDevPassword(){
- const old=document.getElementById("oldDevPass").value;
- const next=document.getElementById("newDevPass").value;
- const confirmPass=document.getElementById("confirmDevPass").value;
- if(old!==getDevPassword())return alert("বর্তমান Password সঠিক নয়।");
- if(next.length<8)return alert("নতুন Password অন্তত ৮ অক্ষরের হতে হবে।");
- if(next!==confirmPass)return alert("দুইটি Password মিলছে না।");
- localStorage.setItem("amc_dev_password",next);
- ["oldDevPass","newDevPass","confirmDevPass"].forEach(x=>document.getElementById(x).value="");
- alert("Developer Password পরিবর্তন হয়েছে।");
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try { db = JSON.parse(reader.result); saveDB(); alert("ব্যাকআপ ইমপোর্ট হয়েছে।"); }
+    catch { alert("সঠিক JSON ফাইল নয়।"); }
+  };
+  reader.readAsText(file);
 }
-function saveSettings(){
- db.settings.college=document.getElementById("settingCollege").value.trim()||initial.settings.college;
- db.settings.address=document.getElementById("settingAddress").value.trim()||initial.settings.address;
- save();alert("সেটিংস সংরক্ষণ হয়েছে।");
+function exportCSV(type) {
+  let rows = [];
+  if (type === "salaries") rows = [["Name","Type","Role","Salary","Status"], ...db.employees.map(e => [e.name,e.type,e.role,e.salary,e.status])];
+  if (type === "expenses") rows = [["Date","Category","Note","Amount"], ...db.expenses.map(e => [e.date,e.category,e.note,e.amount])];
+  if (type === "guardians") rows = [["Roll","Student","Class","Guardian","Phone","Due"], ...db.students.map(s => [s.roll,s.name,s.className,s.guardian,s.phone,Math.max(0,s.totalFee-s.paidFee)])];
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${type}.csv`;
+  a.click();
 }
-function exportData(){
- const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download="college-backup.json";a.click();
- URL.revokeObjectURL(url);
+function resetDemo() {
+  if (!confirm("সব ডেটা রিসেট করবেন?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  db = structuredClone(DEFAULT_DB);
+  saveDB();
 }
-function resetDemo(){
- if(!confirm("সব ডেমো ডেটা মুছে ফেলবেন?"))return;
- localStorage.removeItem(KEY);db=structuredClone(initial);save();alert("ডেমো ডেটা রিসেট হয়েছে।");
+
+function renderAll() {
+  sessionBadge.textContent = `${db.session.role} (${db.session.user})`;
+  const totalDue = db.students.reduce((sum, s) => sum + Math.max(0, s.totalFee - s.paidFee), 0);
+  const totalSalary = db.employees.reduce((sum, e) => sum + Number(e.salary || 0), 0);
+  const totalExpense = db.expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+  const totalCollected = db.students.reduce((sum, s) => sum + Number(s.paidFee || 0), 0);
+
+  kpiStudents.textContent = db.students.length;
+  kpiDue.textContent = money(totalDue);
+  kpiSalary.textContent = money(totalSalary);
+  kpiExpense.textContent = money(totalExpense);
+
+  financeSummary.innerHTML = `
+    <div>আদায়কৃত বেতন: <strong>${money(totalCollected)}</strong></div>
+    <div>বকেয়া বেতন: <strong>${money(totalDue)}</strong></div>
+    <div>শিক্ষক ও স্টাফ বেতন: <strong>${money(totalSalary)}</strong></div>
+    <div>প্রাতিষ্ঠানিক খরচ: <strong>${money(totalExpense)}</strong></div>
+  `;
+
+  homeNotices.innerHTML = db.notices.slice(0,3).map(n => `<div style="padding:8px 0;border-bottom:1px solid var(--border)"><strong>${esc(n.title)}</strong><div class="muted">${esc(n.date)}</div></div>`).join("") || '<div class="empty">নোটিশ নেই</div>';
+  noticeList.innerHTML = db.notices.map(n => `<div style="padding:10px 0;border-bottom:1px solid var(--border)"><strong>${esc(n.title)}</strong> <small class="muted">(${esc(n.date)})</small><p style="margin:4px 0 0">${esc(n.body)}</p></div>`).join("");
+
+  const q = (stSearch?.value || "").toLowerCase();
+  const filteredStudents = db.students.filter(s => s.name.toLowerCase().includes(q) || s.roll.toLowerCase().includes(q));
+  studentRows.innerHTML = filteredStudents.map(s => `
+    <tr>
+      <td>${esc(s.id)}</td><td>${esc(s.roll)}</td><td>${esc(s.name)}</td><td>${esc(s.className)}</td><td>${esc(s.group)}</td><td>${esc(s.phone)}</td>
+      <td><button class="btn sm" onclick="renderIdCard('${esc(s.id)}')">আইডি কার্ড</button></td>
+    </tr>
+  `).join("");
+  renderIdCard(db.students[0]?.id);
+
+  feeStudentSelect.innerHTML = db.students.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.roll)})</option>`).join("");
+  const curFeeStudent = db.students.find(s => s.id === feeStudentSelect.value) || db.students[0];
+  if (curFeeStudent) { feeTotalInput.value = curFeeStudent.totalFee; feePaidInput.value = curFeeStudent.paidFee; }
+
+  feeRows.innerHTML = db.students.map(s => {
+    const due = Math.max(0, s.totalFee - s.paidFee);
+    return `
+      <tr>
+        <td>${esc(s.id)}</td><td>${esc(s.name)}</td><td>${esc(s.className)}</td>
+        <td>${money(s.totalFee)}</td><td>${money(s.paidFee)}</td><td>${money(due)}</td>
+        <td>${due > 0 ? '<span class="badge due">বকেয়া</span>' : '<span class="badge ok">পরিশোধিত</span>'}</td>
+        <td>${due > 0 ? `<button class="btn green sm" onclick="quickPay('${esc(s.id)}')">পরিশোধ</button>` : "-"}</td>
+      </tr>
+    `;
+  }).join("");
+
+  const empF = empFilter?.value || "ALL";
+  const empList = db.employees.filter(e => empF === "ALL" || e.type === empF);
+  salaryRows.innerHTML = empList.map(e => `
+    <tr>
+      <td>${esc(e.name)}</td><td>${esc(e.type)}</td><td>${esc(e.role)}</td><td>${money(e.salary)}</td>
+      <td>${e.status === "Paid" ? '<span class="badge ok">পরিশোধিত</span>' : '<span class="badge due">বকেয়া</span>'}</td>
+      <td><button class="btn sm" onclick="toggleEmpStatus(${e.id})">স্ট্যাটাস বদলান</button></td>
+    </tr>
+  `).join("");
+
+  expenseRows.innerHTML = db.expenses.map(e => `
+    <tr>
+      <td>${esc(e.date)}</td><td>${esc(e.category)}</td><td>${esc(e.note)}</td><td>${money(e.amount)}</td>
+      <td><button class="btn red sm" onclick="db.expenses=db.expenses.filter(x=>x.id!==${e.id});saveDB()">মুছুন</button></td>
+    </tr>
+  `).join("");
+
+  resStudentSelect.innerHTML = db.students.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.className)})</option>`).join("");
+  const clsF = resClassFilter?.value || "ALL";
+  const resRowsData = db.results.map(r => {
+    const s = db.students.find(x => x.id === r.studentId);
+    if (!s || (clsF !== "ALL" && s.className !== clsF)) return "";
+    const vals = Object.values(r.subjects);
+    const total = vals.reduce((a,b) => a + b, 0);
+    const gpa = calcGPA(total / vals.length);
+    return `
+      <tr>
+        <td>${esc(s.roll)}</td><td>${esc(s.name)}</td><td>${esc(s.className)}</td><td>${esc(r.exam)}</td>
+        <td>${total}</td><td><strong>${gpa}</strong></td>
+        <td><button class="btn sm" onclick="renderMarksheet('${esc(s.id)}','${esc(r.exam)}')">কার্ড দেখুন</button></td>
+      </tr>
+    `;
+  }).join("");
+  resultRows.innerHTML = resRowsData || '<tr><td colspan="7" class="empty">কোনো রেজাল্ট নেই।</td></tr>';
+
+  guardianRows.innerHTML = db.students.map(s => `
+    <tr>
+      <td>${esc(s.roll)}</td><td>${esc(s.name)}</td><td>${esc(s.className)}</td>
+      <td>${esc(s.guardian)}</td><td>${esc(s.phone)}</td><td>${money(Math.max(0, s.totalFee - s.paidFee))}</td>
+    </tr>
+  `).join("");
 }
-document.getElementById("year").textContent=new Date().getFullYear();
+
+year.textContent = new Date().getFullYear();
 renderAll();
 </script>
 </body>
-    </html>
+                                          </html>
