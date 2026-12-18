@@ -3,1536 +3,456 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="siteTitleNav">অধ্যাপক আব্দুল মজিদ কলেজ</title>
-
+<meta name="theme-color" content="#101b35">
+<title>অধ্যাপক আব্দুল মজিদ কলেজ</title>
 <style>
 :root{
-    --primary-color:#004d40;
-    --secondary-color:#00796b;
-    --bg-color:#f1f6f5;
-    --text-color:#263238;
-    --card-color:#ffffff;
-    --border-color:#dce7e5;
-    --gold:#f5bd4f;
-    --danger:#c62828;
-    --success:#218838;
+  --bg:#f3f6fc;--card:#fff;--text:#18243a;--muted:#718096;
+  --primary:#164e9b;--secondary:#0c2c59;--accent:#16b99a;
+  --border:#e4eaf3;--shadow:0 12px 35px #12264a12;
 }
-*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
-html{scroll-behavior:smooth}
-body{
-    margin:0;padding:0;background:var(--bg-color);
-    color:var(--text-color);position:relative;overflow-x:hidden;
-    line-height:1.6;
-}
-body::before{
-    content:"";position:fixed;top:50%;left:50%;
-    transform:translate(-50%,-50%);width:380px;height:380px;
-    background:url('image5.jpg') center/contain no-repeat;
-    opacity:.055;pointer-events:none;z-index:0;border-radius:50%;
-}
-button,input,select,textarea{font:inherit}
-button{
-    background:var(--secondary-color);color:white;border:0;
-    padding:10px 15px;font-size:14px;cursor:pointer;
-    border-radius:8px;font-weight:700;transition:.2s;
-}
-button:hover{background:var(--primary-color);transform:translateY(-1px)}
-input,select,textarea{
-    width:100%;padding:11px 12px;border:1px solid #cbd8d6;
-    border-radius:8px;font-size:15px;background:#fff;color:#263238;
-    outline:none;
-}
-input:focus,select:focus,textarea:focus{
-    border-color:var(--secondary-color);
-    box-shadow:0 0 0 3px rgba(0,121,107,.12);
-}
-textarea{resize:vertical;min-height:85px}
-label{display:block;margin-bottom:5px;font-weight:700}
-hr{border:0;border-top:1px solid var(--border-color);margin:22px 0}
-.hidden{display:none!important}
-
-/* ভাসমান টেক্সট */
-.floating-text-container{
-    position:fixed;top:15%;left:5%;width:90%;height:70vh;
-    pointer-events:none;z-index:1;overflow:hidden;
-}
-.floating-text{
-    position:absolute;font-size:20px;font-weight:bold;
-    color:rgba(0,77,64,.16);white-space:nowrap;
-    animation:floatAround 18s ease-in-out infinite alternate;
-}
-@keyframes floatAround{
-    0%{top:10%;left:10%;transform:rotate(0)}
-    25%{top:70%;left:60%;transform:rotate(5deg)}
-    50%{top:30%;left:70%;transform:rotate(-5deg)}
-    75%{top:75%;left:20%;transform:rotate(3deg)}
-    100%{top:10%;left:10%;transform:rotate(0)}
-}
-.marquee-container{
-    background:#102d2b;color:#fff;font-size:13px;padding:7px 0;
-    white-space:nowrap;overflow:hidden;position:relative;z-index:2;
-}
-
-/* হেডার */
-header{
-    background-color:var(--primary-color);
-    background-image:url('image4.jpg');
-    background-repeat:no-repeat;background-position:center;background-size:cover;
-    color:white;text-align:center;padding:30px 18px;
-    display:flex;align-items:center;justify-content:center;
-    gap:20px;flex-wrap:wrap;position:relative;z-index:2;
-    box-shadow:inset 0 0 0 2000px rgba(0,0,0,.43);
-}
-header img{
-    height:88px;width:88px;object-fit:cover;border-radius:12px;
-    border:3px solid white;background:#fff;
-}
-header h1{margin:0;font-size:clamp(22px,4vw,32px);text-shadow:2px 2px 4px #000}
-header p{margin:6px 0 0;text-shadow:1px 1px 3px #000}
-
-/* নেভিগেশন */
-nav{
-    background:var(--secondary-color);display:flex;justify-content:center;
-    flex-wrap:wrap;padding:6px;position:relative;z-index:5;
-    box-shadow:0 3px 10px #0001;
-}
-nav a{
-    color:white;text-decoration:none;padding:10px 12px;
-    font-weight:700;cursor:pointer;font-size:13px;border-radius:7px;
-    transition:.2s;
-}
-nav a:hover{background:rgba(0,0,0,.23)}
-nav a.dev-link{background:#bd3434}
-nav a.user-link{background:#176ac2}
-
-/* কনটেইনার ও সেকশন */
-.container{
-    max-width:1150px;width:94%;margin:25px auto;padding:clamp(15px,3vw,28px);
-    background:rgba(255,255,255,.96);border-radius:16px;
-    box-shadow:0 7px 26px rgba(0,0,0,.07);
-    position:relative;z-index:2;
-}
-.section{display:none;animation:fadeIn .22s ease}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{background:linear-gradient(120deg,#101b35,#164e9b);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:25px}
+.brand h2{font-size:18px;margin:0}
+.brand small{opacity:.75}
+nav{background:#fff;padding:12px 4%;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow);position:sticky;top:0;z-index:5}
+nav button{border:0;background:transparent;color:var(--text);padding:10px 13px;border-radius:9px}
+nav button:hover,nav button.active{background:#eaf2ff;color:var(--primary)}
+.container{max-width:1150px;margin:auto;padding:25px 18px}
+.hero{background:linear-gradient(120deg,#10264c,#1765b4);color:white;border-radius:22px;padding:45px 30px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(25px,4vw,42px);margin:0 0 12px}
+.hero p{max-width:650px;line-height:1.8;color:#dceaff}
+.btn{border:0;border-radius:9px;padding:11px 17px;background:var(--primary);color:white;font-weight:600}
+.btn:hover{opacity:.9}
+.btn.green{background:var(--accent)}
+.btn.light{background:#eaf2ff;color:var(--primary)}
+.btn.red{background:#dc4b59}
+.btn.dark{background:#17243b}
+.section{display:none}
 .section.active{display:block}
-@keyframes fadeIn{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
-.section h2{color:var(--primary-color);margin-top:0}
-.profile-grid{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-    gap:18px;margin-top:20px;text-align:center;
-}
-.profile-card{
-    border:1px solid var(--border-color);padding:18px;
-    border-radius:13px;background:#fbfdfd;position:relative;
-    box-shadow:0 4px 12px #00000007;
-}
-.profile-card img{
-    width:130px;height:150px;object-fit:cover;border-radius:10px;
-    border:3px solid var(--secondary-color);margin-bottom:10px;
-}
-
-/* ফর্ম */
-.form-group{margin-bottom:15px}
-.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.full-width{grid-column:1/-1}
-.form-actions{display:flex;gap:8px;flex-wrap:wrap}
-.form-actions button{flex:1}
-.card{
-    background:#fff;border:1px solid var(--border-color);
-    border-radius:13px;padding:18px;margin:14px 0;
-    box-shadow:0 4px 14px #00000006;
-}
-.notice-card{
-    background:#eaf6f3;padding:16px;margin-bottom:15px;
-    border-left:5px solid var(--secondary-color);
-    border-radius:8px;position:relative;overflow-wrap:anywhere;
-}
-.notice-card h3{margin:0 0 7px;color:var(--primary-color)}
-.notice-card p{white-space:pre-wrap}
-.notice-image{
-    display:block;width:auto;max-width:100%;max-height:420px;
-    object-fit:contain;margin:12px auto 0;border-radius:10px;
-    border:1px solid var(--border-color);background:#f4f7f6;
-}
-.success-box,.warning-box,.danger-box{
-    padding:14px;border-radius:9px;margin-top:13px;
-}
-.success-box{background:#dff4e5;color:#155724;border:1px solid #b9e4c5}
-.warning-box{background:#fff4d5;color:#785800;border:1px solid #f1d98d}
-.danger-box{background:#fde7e7;color:#842029;border:1px solid #f3c5c5}
-.status-badge{
-    display:inline-block;padding:4px 9px;border-radius:30px;
-    font-size:11px;font-weight:bold;color:white;
-}
-.bg-inactive{background:#f0bd34;color:#2e2e2e}
-.bg-active{background:#218838}
-.bg-banned{background:#c62828}
-.bg-pending{background:#d99a12;color:#fff}
-.bg-paid{background:#218838}
-.bg-rejected{background:#c62828}
-.footer-info{
-    margin-top:35px;padding:22px;background:#173c39;color:white;
-    border-radius:12px;text-align:center;position:relative;z-index:2;
-}
-.del-btn{
-    background:#c62828;color:white;border:0;padding:5px 9px;
-    border-radius:5px;cursor:pointer;font-size:12px;
-}
-.del-btn:hover{background:#8e1717}
-.btn-small{padding:5px 8px;font-size:11px;margin:2px}
-.btn-blue{background:#176ac2}
-.btn-red{background:#c62828}
-.btn-gold{background:#e6a923;color:#2e260e}
-.btn-green{background:#218838}
-.chat-box{
-    background:#fff;border:1px solid #d7e0de;padding:10px;
-    border-radius:8px;max-height:220px;overflow-y:auto;
-    margin-bottom:8px;text-align:left;
-}
-.chat-msg{margin-bottom:7px;padding:8px 10px;border-radius:7px;font-size:13px;overflow-wrap:anywhere}
-.chat-student{background:#e2f0cb}
-.chat-user{background:#d0e1fd}
-.panel-heading{
-    display:flex;align-items:center;justify-content:space-between;
-    gap:10px;flex-wrap:wrap;border-bottom:2px solid #e2efed;
-    padding-bottom:12px;margin-bottom:16px;
-}
-.panel-heading h2{margin:0}
-.permission-note{
-    padding:12px;background:#edf6ff;color:#214d6b;
-    border-radius:8px;margin:12px 0;font-size:14px;
-}
-.danger-note{
-    padding:12px;background:#fff0ee;color:#8b2b22;
-    border-radius:8px;margin:12px 0;font-size:13px;
-}
-.stat-grid{
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0;
-}
-.stat-card{
-    background:#f0f8f6;border:1px solid #d5e9e4;
-    border-radius:10px;padding:13px;text-align:center;
-}
-.stat-card span{font-size:12px;color:#536b68;display:block}
-.stat-card strong{font-size:22px;color:var(--primary-color)}
-.table-wrap{width:100%;overflow-x:auto;border-radius:9px;margin-top:12px}
-table{
-    width:100%;border-collapse:collapse;margin-top:0;
-    font-size:13px;background:#fff;min-width:760px;
-}
-th,td{
-    border:1px solid #dce5e3;padding:9px;text-align:center;
-    vertical-align:middle;white-space:nowrap;
-}
-th{background:var(--secondary-color);color:white}
-tr:nth-child(even) td{background:#f7fbfa}
-td input{min-width:100px;padding:6px;font-size:12px}
-.search-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.search-row input{flex:1;min-width:200px}
-.chat-actions{display:flex;gap:6px;flex-wrap:wrap}
-.small-text{font-size:12px;color:#61716f}
-.empty-state{
-    padding:20px;text-align:center;border:1px dashed #bfd3cf;
-    border-radius:9px;color:#60726f;background:#f9fcfb;
-}
-@media(max-width:700px){
-    header{padding:22px 12px;gap:12px}
-    header img{width:68px;height:68px}
-    nav{justify-content:flex-start}
-    nav a{font-size:12px;padding:9px 10px}
-    .container{width:96%;margin:14px auto;padding:15px}
-    .form-row{grid-template-columns:1fr}
-    .full-width{grid-column:auto}
-    .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .floating-text{font-size:15px}
-    .profile-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
-    .profile-card{padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.card h3{margin-top:0}
+.stat{font-size:29px;font-weight:bold;color:var(--primary)}
+.muted{color:var(--muted);font-size:14px}
+h2.heading{font-size:25px;margin:10px 0 18px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;margin:7px 0 14px;background:white;color:#18243a}
+textarea{min-height:90px;resize:vertical}
+label{font-weight:600;font-size:14px}
+.form{max-width:600px}
+.notice{padding:14px;border-bottom:1px solid var(--border)}
+.notice:last-child{border:0}
+.notice strong{display:block;margin-bottom:5px}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--border);font-size:14px}
+th{background:#f3f7fd}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:white}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f8f2;color:#087e60;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;padding:25px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--border);margin:20px 0}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.hidden{display:none!important}
+.small-btn{padding:7px 10px;font-size:12px}
+@media(max-width:600px){
+ header{padding:15px}
+ nav{position:static}
+ nav button{font-size:13px;padding:8px}
+ .hero{padding:30px 20px}
+ .container{padding:18px 12px}
 }
 </style>
 </head>
-
 <body>
 
-<div class="floating-text-container">
-    <div class="floating-text" id="screenFloatingText">This website made by Nahid</div>
-</div>
-
-<div class="marquee-container">
-    <marquee scrollamount="5">
-        This website made by Nahid &nbsp; | &nbsp;
-        অধ্যাপক আব্দুল মজিদ কলেজ অফিশিয়াল পোর্টাল &nbsp; | &nbsp;
-        This website made by Nahid
-    </marquee>
-</div>
-
-<header id="mainHeader">
-    <img id="siteLogo" src="image1.jpg" alt="Logo">
-    <div>
-        <h1 id="collegeNameTitle">অধ্যাপক আব্দুল মজিদ কলেজ</h1>
-        <p id="collegeSubTitle">রামচন্দ্রপুর, মুরাদনগর, কুমিল্লা | EIIN: 106061</p>
-    </div>
+<header>
+ <div class="brand">
+  <div class="logo">🎓</div>
+  <div>
+   <h2>অধ্যাপক আব্দুল মজিদ কলেজ</h2>
+   <small>রামচন্দ্রপুর, মুরাদনগর, কুমিল্লা | EIIN: 106061</small>
+  </div>
+ </div>
+ <div><span class="tag">কলেজ পোর্টাল</span></div>
 </header>
 
-<nav id="navbar">
-    <a onclick="showSection('home')">হোম</a>
-    <a onclick="showSection('notice')">নোটিশ বোর্ড</a>
-    <a onclick="showSection('admission-rules')">ভর্তির নিয়মাবলী</a>
-    <a onclick="showSection('teachers')">শিক্ষকবৃন্দ</a>
-    <a onclick="showSection('speech')">বাণী</a>
-    <a onclick="showSection('students-list')">ছাত্র-ছাত্রী</a>
-    <a onclick="showSection('staff')">স্টাফ</a>
-    <a onclick="showSection('results')">ফলাফল</a>
-    <a onclick="showSection('admission')">অনলাইন ভর্তি</a>
-    <a onclick="showSection('student-login')">স্টুডেন্ট লগইন</a>
-    <a onclick="showSection('admin-panel')">মডারেটর প্যানেল</a>
-    <a class="user-link" onclick="showSection('user-panel')">ইউজার প্যানেল 🎧</a>
-    <a class="dev-link" onclick="showSection('developer-panel')">ডেভেলপার প্যানেল 🔒</a>
+<nav id="navigation">
+ <button class="active" onclick="showPage('home',this)">হোম</button>
+ <button onclick="showPage('notices',this)">নোটিশ</button>
+ <button onclick="showPage('admission',this)">ভর্তি আবেদন</button>
+ <button onclick="showPage('teachers',this)">শিক্ষকমণ্ডলী</button>
+ <button onclick="showPage('results',this)">রেজাল্ট</button>
+ <button onclick="showPage('student',this)">শিক্ষার্থী লগইন</button>
+ <button onclick="showPage('staff',this)">স্টাফ</button>
+ <button onclick="showPage('admin',this)">অ্যাডমিন</button>
+ <button onclick="showPage('moderator',this)">মডারেটর</button>
+ <button onclick="showPage('developer',this)">Developer</button>
 </nav>
 
-<div class="container">
+<main class="container">
 
-    <!-- হোম -->
-    <div id="home" class="section active">
-        <div class="notice-card" style="text-align:center;background:#e8f5e9;border-color:#2e7d32">
-            <p id="homeWelcomeSpeech" style="font-weight:bold;margin:0">
-                "আসসালামু আলাইকুম। অধ্যাপক আব্দুল মজিদ কলেজের অফিশিয়াল পোর্টালে আপনাদের স্বাগতম।"
-            </p>
-        </div>
+<section id="home" class="section active">
+ <div class="hero">
+  <h1>স্বাগতম আমাদের কলেজে</h1>
+  <p>শিক্ষা, শৃঙ্খলা ও নৈতিকতার সমন্বয়ে একটি আধুনিক শিক্ষাপ্রতিষ্ঠান। আমাদের কলেজের ভর্তি, নোটিশ, ফলাফল এবং প্রয়োজনীয় তথ্য এখন এক জায়গায়।</p>
+  <button class="btn green" onclick="showPage('admission')">অনলাইন ভর্তি আবেদন</button>
+  <button class="btn light" onclick="showPage('notices')">সর্বশেষ নোটিশ</button>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="stat" id="totalStudents">0</div><p class="muted">আবেদনকারী শিক্ষার্থী</p></div>
+  <div class="card"><div class="stat" id="totalNotices">0</div><p class="muted">প্রকাশিত নোটিশ</p></div>
+  <div class="card"><div class="stat">106061</div><p class="muted">কলেজ EIIN</p></div>
+  <div class="card"><div class="stat">২০২৬</div><p class="muted">শিক্ষাবর্ষ</p></div>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>📢 সর্বশেষ নোটিশ</h3><div id="homeNotices"></div></div>
+  <div class="card"><h3>📚 ভর্তি তথ্য</h3><p class="muted">ভর্তি সংক্রান্ত তথ্য জানতে অনলাইন আবেদন পেজ ব্যবহার করুন। আবেদন করার আগে প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।</p><button class="btn" onclick="showPage('admission')">আবেদন করুন</button></div>
+ </div>
+</section>
 
-        <h2>কলেজের বিবরণ ও ইতিহাস</h2>
-        <p id="collegeHistory">
-            অধ্যাপক আব্দুল মজিদ কলেজ কুমিল্লার মুরাদনগর উপজেলার রামচন্দ্রপুরে ১৯৯৫ সালে প্রতিষ্ঠিত একটি ঐতিহ্যবাহী শিক্ষাপ্রতিষ্ঠান।
-        </p>
+<section id="notices" class="section">
+ <h2 class="heading">কলেজ নোটিশ বোর্ড</h2>
+ <div class="card" id="noticeList"></div>
+</section>
 
-        <div class="profile-grid">
-            <div class="profile-card">
-                <img id="founderImg" src="image2.jpg" alt="প্রতিষ্ঠাতা">
-                <h3 id="founderName">অধ্যাপক আব্দুল মজিদ</h3>
-                <p><b>প্রতিষ্ঠাতা</b></p>
-            </div>
-            <div class="profile-card">
-                <img id="principalImg" src="image3.jpg" alt="অধ্যক্ষ">
-                <h3 id="principalName">অধ্যক্ষ মুহাম্মদ ফেরদৌস আহমেদ</h3>
-                <p><b>অধ্যক্ষ</b></p>
-            </div>
-        </div>
-    </div>
+<section id="admission" class="section">
+ <h2 class="heading">অনলাইন ভর্তি আবেদন</h2>
+ <div class="card form">
+  <p class="muted">নিচের ফর্মে সঠিক তথ্য দিয়ে আবেদন জমা দিন। এটি বর্তমানে ডেমো আবেদন ব্যবস্থা।</p>
+  <form id="admissionForm">
+   <label>শিক্ষার্থীর নাম</label><input name="name" required placeholder="সম্পূর্ণ নাম">
+   <label>পিতার নাম</label><input name="father" required>
+   <label>মাতার নাম</label><input name="mother" required>
+   <label>মোবাইল নম্বর</label><input name="phone" required type="tel">
+   <label>জন্ম তারিখ</label><input name="dob" type="date" required>
+   <label>পূর্ববর্তী প্রতিষ্ঠানের নাম</label><input name="school" required>
+   <label>বিভাগ</label><select name="group"><option>বিজ্ঞান</option><option>মানবিক</option><option>ব্যবসায় শিক্ষা</option></select>
+   <label>SSC / সমমান GPA</label><input name="gpa" type="number" min="0" max="5" step=".01" required>
+   <label>ঠিকানা</label><textarea name="address" required></textarea>
+   <button class="btn green" type="submit">আবেদন জমা দিন</button>
+  </form>
+  <div id="admissionMessage"></div>
+ </div>
+</section>
 
-    <!-- নোটিশ -->
-    <div id="notice" class="section">
-        <h2>📢 নোটিশ বোর্ড</h2>
-        <div id="noticeContainer"></div>
-    </div>
+<section id="teachers" class="section">
+ <h2 class="heading">শিক্ষকমণ্ডলী</h2>
+ <div class="grid" id="teacherList"></div>
+</section>
 
-    <!-- ভর্তি নিয়ম -->
-    <div id="admission-rules" class="section">
-        <h2>অনলাইন ভর্তির নিয়মাবলী</h2>
-        <div id="admissionRulesContent" class="notice-card">
-            <ul><li>সঠিক তথ্য দিয়ে ফরম পূরণ করুন।</li></ul>
-        </div>
-    </div>
+<section id="results" class="section">
+ <h2 class="heading">পরীক্ষার ফলাফল</h2>
+ <div class="card form">
+  <p class="muted">শিক্ষার্থীর রোল ও পরীক্ষার তথ্য দিয়ে ফলাফল অনুসন্ধান করুন।</p>
+  <input id="resultRoll" placeholder="রোল নম্বর">
+  <select id="resultExam"><option>বার্ষিক পরীক্ষা</option><option>অর্ধবার্ষিক পরীক্ষা</option><option>নির্বাচনী পরীক্ষা</option></select>
+  <button class="btn" onclick="searchResult()">ফলাফল দেখুন</button>
+  <div id="resultOutput"></div>
+ </div>
+</section>
 
-    <!-- শিক্ষক -->
-    <div id="teachers" class="section">
-        <h2>শিক্ষকবৃন্দ</h2>
-        <div id="teachersContainer" class="profile-grid"></div>
-    </div>
+<section id="student" class="section">
+ <h2 class="heading">শিক্ষার্থী লগইন</h2>
+ <div class="card form">
+  <label>Student ID</label><input id="studentId" placeholder="আপনার Student ID">
+  <button class="btn" onclick="studentLogin()">লগইন</button>
+  <div id="studentOutput"></div>
+ </div>
+</section>
 
-    <!-- বাণী -->
-    <div id="speech" class="section">
-        <h2>বাণী</h2>
-        <div class="notice-card">
-            <h3>প্রতিষ্ঠাতা</h3>
-            <p>"শিক্ষা জাতির মেরুদণ্ড।"</p>
-        </div>
-    </div>
+<section id="staff" class="section">
+ <h2 class="heading">কলেজ স্টাফ</h2>
+ <div class="card"><p>কলেজের কর্মকর্তা ও কর্মচারীদের তথ্য এখানে প্রকাশ করা যাবে।</p><div id="staffList"></div></div>
+</section>
 
-    <!-- শিক্ষার্থী তালিকা -->
-    <div id="students-list" class="section">
-        <h2>ছাত্র-ছাত্রী তালিকা (বিভাগভিত্তিক)</h2>
-        <div class="warning-box">
-            এখানে শুধু Active করা শিক্ষার্থীদের নাম, রোল ও আইডি দেখানো হয়।
-            বাস্তব শিক্ষার্থীর ব্যক্তিগত তথ্য প্রকাশের আগে অনুমতি নিন।
-        </div>
-        <h3>বিজ্ঞান বিভাগ</h3><div id="sciStudentsContainer">কোনো শিক্ষার্থী নেই।</div>
-        <hr>
-        <h3>মানবিক বিভাগ</h3><div id="artsStudentsContainer">কোনো শিক্ষার্থী নেই।</div>
-        <hr>
-        <h3>ব্যবসায় শিক্ষা বিভাগ</h3><div id="comStudentsContainer">কোনো শিক্ষার্থী নেই।</div>
-    </div>
+<section id="admin" class="section">
+ <h2 class="heading">Admin Panel</h2>
+ <div id="adminLogin" class="card form">
+  <label>Admin Username</label><input id="adminUser" placeholder="Username">
+  <label>Password</label><input id="adminPass" type="password">
+  <button class="btn" onclick="login('admin')">লগইন</button>
+  <p class="muted">অ্যাডমিন অ্যাকাউন্ট Developer তৈরি করবেন।</p>
+ </div>
+ <div id="adminPanel" class="hidden">
+  <div class="grid">
+   <div class="card"><div class="stat" id="adminStudentCount">0</div>আবেদন</div>
+   <div class="card"><div class="stat" id="adminNoticeCount">0</div>নোটিশ</div>
+  </div>
+  <div class="card">
+   <h3>আবেদন ব্যবস্থাপনা</h3>
+   <div class="table-wrap"><table><thead><tr><th>ID</th><th>নাম</th><th>মোবাইল</th><th>বিভাগ</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody id="adminStudents"></tbody></table></div>
+  </div>
+  <div class="grid">
+   <div class="card">
+    <h3>নতুন নোটিশ প্রকাশ</h3>
+    <input id="newNoticeTitle" placeholder="নোটিশের শিরোনাম">
+    <textarea id="newNoticeBody" placeholder="নোটিশের বিস্তারিত"></textarea>
+    <button class="btn green" onclick="addNotice()">প্রকাশ করুন</button>
+   </div>
+   <div class="card">
+    <h3>ফলাফল যোগ করুন</h3>
+    <input id="newResultRoll" placeholder="রোল নম্বর">
+    <input id="newResultName" placeholder="শিক্ষার্থীর নাম">
+    <input id="newResultGpa" placeholder="GPA">
+    <button class="btn" onclick="addResult()">ফলাফল সংরক্ষণ</button>
+   </div>
+  </div>
+  <button class="btn red" onclick="logout('admin')">লগআউট</button>
+ </div>
+</section>
 
-    <!-- স্টাফ -->
-    <div id="staff" class="section">
-        <h2>স্টাফবৃন্দ</h2>
-        <div id="staffContainer" class="profile-grid"></div>
-    </div>
+<section id="moderator" class="section">
+ <h2 class="heading">Moderator Panel</h2>
+ <div id="modLogin" class="card form">
+  <label>Moderator Username</label><input id="modUser">
+  <label>Password</label><input id="modPass" type="password">
+  <button class="btn" onclick="login('moderator')">লগইন</button>
+ </div>
+ <div id="modPanel" class="hidden">
+  <div class="card">
+   <h3>আবেদন তালিকা</h3>
+   <div class="table-wrap"><table><thead><tr><th>ID</th><th>নাম</th><th>বিভাগ</th><th>স্ট্যাটাস</th><th>পরিবর্তন</th></tr></thead><tbody id="modStudents"></tbody></table></div>
+  </div>
+  <button class="btn red" onclick="logout('moderator')">লগআউট</button>
+ </div>
+</section>
 
-    <!-- ফলাফল -->
-    <div id="results" class="section">
-        <h2>ফলাফল</h2>
-        <div id="resultsContainer" class="notice-card">
-            পরীক্ষার ফলাফলের জন্য সংশ্লিষ্ট বোর্ড বা কলেজের আনুষ্ঠানিক ঘোষণা অনুসরণ করুন।
-        </div>
-    </div>
+<section id="developer" class="section">
+ <h2 class="heading">⚙ Developer Control Center</h2>
+ <div id="devLogin" class="card form">
+  <p class="muted">Developer-এর জন্য নির্ধারিত Demo Password দিয়ে প্রবেশ করুন।</p>
+  <label>Developer Password</label>
+  <input id="devPass" type="password" placeholder="Developer Password">
+  <button class="btn dark" onclick="developerLogin()">Developer Login</button>
+ </div>
+ <div id="devPanel" class="hidden">
+  <div class="grid">
+   <div class="card"><div class="stat" id="devStudents">0</div>মোট আবেদন</div>
+   <div class="card"><div class="stat" id="devUsers">0</div>মোট অ্যাকাউন্ট</div>
+   <div class="card"><div class="stat" id="devNotices">0</div>মোট নোটিশ</div>
+  </div>
+  <div class="grid">
+   <div class="card">
+    <h3>নতুন অ্যাকাউন্ট তৈরি</h3>
+    <label>নাম</label><input id="createName">
+    <label>Username</label><input id="createUsername">
+    <label>নতুন Password</label><input id="createPassword" type="password">
+    <label>Role</label><select id="createRole"><option value="admin">Admin</option><option value="moderator">Moderator</option></select>
+    <button class="btn green" onclick="createAccount()">অ্যাকাউন্ট তৈরি</button>
+   </div>
+   <div class="card">
+    <h3>Developer Password পরিবর্তন</h3>
+    <label>বর্তমান Password</label><input id="oldDevPass" type="password">
+    <label>নতুন Password</label><input id="newDevPass" type="password">
+    <label>নতুন Password আবার লিখুন</label><input id="confirmDevPass" type="password">
+    <button class="btn" onclick="changeDevPassword()">পাসওয়ার্ড পরিবর্তন</button>
+   </div>
+  </div>
+  <div class="card">
+   <h3>অ্যাকাউন্ট ব্যবস্থাপনা</h3>
+   <div class="table-wrap"><table><thead><tr><th>নাম</th><th>Username</th><th>Role</th><th>অ্যাকশন</th></tr></thead><tbody id="accountRows"></tbody></table></div>
+  </div>
+  <div class="card">
+   <h3>ওয়েবসাইট সেটিংস</h3>
+   <label>কলেজের নাম</label><input id="settingCollege">
+   <label>ঠিকানা</label><input id="settingAddress">
+   <button class="btn" onclick="saveSettings()">সেটিংস সংরক্ষণ</button>
+   <hr>
+   <h3>ডেটা ব্যবস্থাপনা</h3>
+   <p class="muted">এই ডেমোতে তথ্য এই ব্রাউজারে থাকবে। নিচের অপশন দিয়ে JSON ব্যাকআপ নেওয়া যাবে।</p>
+   <div class="actions">
+    <button class="btn light" onclick="exportData()">ডেটা Backup</button>
+    <button class="btn red" onclick="resetDemo()">ডেমো ডেটা রিসেট</button>
+   </div>
+  </div>
+  <button class="btn red" onclick="developerLogout()">Developer Logout</button>
+ </div>
+</section>
 
-    <!-- ভর্তি ফর্ম -->
-    <div id="admission" class="section">
-        <h2>📝 অনলাইন ভর্তি ফরম</h2>
-        <div id="admissionWrapper">
-            <form id="admissionForm" onsubmit="handleAdmission(event)">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="studentName">শিক্ষার্থীর নাম *</label>
-                        <input type="text" id="studentName" required maxlength="100">
-                    </div>
-                    <div class="form-group">
-                        <label for="fatherName">পিতার নাম *</label>
-                        <input type="text" id="fatherName" required maxlength="100">
-                    </div>
-                    <div class="form-group">
-                        <label for="motherName">মাতার নাম *</label>
-                        <input type="text" id="motherName" required maxlength="100">
-                    </div>
-                    <div class="form-group">
-                        <label for="mobile">মোবাইল নম্বর *</label>
-                        <input type="tel" id="mobile" required placeholder="017XXXXXXXX" maxlength="20">
-                    </div>
-                    <div class="form-group">
-                        <label for="group">গ্রুপ *</label>
-                        <select id="group" required>
-                            <option value="বিজ্ঞান">বিজ্ঞান</option>
-                            <option value="মানবিক">মানবিক</option>
-                            <option value="ব্যবসায় শিক্ষা">ব্যবসায় শিক্ষা</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="sscRoll">এসএসসি রোল *</label>
-                        <input type="number" id="sscRoll" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="sscGpa">এসএসসি জিপিএ *</label>
-                        <input type="number" id="sscGpa" required min="0" max="5" step="0.01">
-                    </div>
-                </div>
-                <button type="submit">আবেদন জমা দিন</button>
-            </form>
-            <div id="admissionResult"></div>
-        </div>
-    </div>
+</main>
 
-    <!-- স্টুডেন্ট লগইন -->
-    <div id="student-login" class="section">
-        <h2>🎓 স্টুডেন্ট লগইন প্যানেল</h2>
-        <div id="studentLoginBox">
-            <form onsubmit="handleStudentLogin(event)">
-                <div class="form-group">
-                    <label for="loginStudentId">স্টুডেন্ট আইডি</label>
-                    <input type="text" id="loginStudentId" placeholder="যেমন: 2026001" required>
-                </div>
-                <button type="submit">লগইন</button>
-            </form>
-        </div>
-        <div id="studentProfile"></div>
-    </div>
-
-    <!-- মডারেটর -->
-    <div id="admin-panel" class="section">
-        <h2>👥 মডারেটর প্যানেল</h2>
-
-        <div id="adminAuth" class="card">
-            <div class="form-group">
-                <label for="adminUser">ইউজারনেম</label>
-                <input type="text" id="adminUser" autocomplete="username">
-            </div>
-            <div class="form-group">
-                <label for="adminPass">পাসওয়ার্ড</label>
-                <input type="password" id="adminPass" autocomplete="current-password">
-            </div>
-            <button onclick="loginAdmin()">লগইন</button>
-        </div>
-
-        <div id="dashboard" class="hidden">
-            <div class="panel-heading">
-                <h2>মডারেটর ড্যাশবোর্ড</h2>
-                <button class="btn-red" onclick="logoutModerator()">লগআউট</button>
-            </div>
-
-            <div class="permission-note">
-                Moderator-এর অনুমতি: শিক্ষার্থীর তথ্য দেখা, আবেদন স্ট্যাটাস পরিবর্তন,
-                মাসিক ফি নির্ধারণ এবং পেমেন্ট যাচাই করা। নোটিশ, Developer সেটিংস
-                বা অ্যাকাউন্ট তৈরির ক্ষমতা এখানে নেই।
-            </div>
-
-            <div id="moderatorStats" class="stat-grid"></div>
-
-            <div class="form-group">
-                <label for="searchStudentInput">🔍 শিক্ষার্থী খুঁজুন</label>
-                <input type="text" id="searchStudentInput"
-                       placeholder="আইডি, নাম বা রোল লিখে খুঁজুন..."
-                       oninput="searchStudentData()">
-            </div>
-
-            <div class="card" style="background:#fff8e4">
-                <h3>মাসিক ফি ও পেমেন্ট নির্ধারণ</h3>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="feeMonthName">মাসের নাম</label>
-                        <input type="text" id="feeMonthName" placeholder="যেমন: জানুয়ারি ২০২৬">
-                    </div>
-                    <div class="form-group">
-                        <label for="feeAmount">টাকার পরিমাণ</label>
-                        <input type="number" id="feeAmount" min="0" placeholder="টাকার পরিমাণ">
-                    </div>
-                </div>
-                <button class="btn-gold" onclick="applyMonthlyFeeToAll()">সকলকে ফি নির্ধারণ করুন</button>
-            </div>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                    <tr>
-                        <th>আইডি</th><th>নাম</th><th>পিতা/মাতা</th>
-                        <th>মোবাইল</th><th>গ্রুপ</th><th>রোল/GPA</th>
-                        <th>ফি/পেমেন্ট</th><th>অ্যাকশন</th>
-                    </tr>
-                    </thead>
-                    <tbody id="studentTableBody"></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <!-- ইউজার প্যানেল -->
-    <div id="user-panel" class="section">
-        <h2>🎧 ইউজার প্যানেল (সমস্যা সমাধান ও চ্যাট)</h2>
-        <div id="userAuth" class="card">
-            <div class="form-group">
-                <label for="panelUserLoginName">ইউজার আইডি</label>
-                <input type="text" id="panelUserLoginName" placeholder="ইউজারনেম">
-            </div>
-            <div class="form-group">
-                <label for="panelUserLoginPass">পাসওয়ার্ড</label>
-                <input type="password" id="panelUserLoginPass" placeholder="পাসওয়ার্ড">
-            </div>
-            <button class="btn-blue" onclick="loginUserPanel()">ইউজার হিসেবে প্রবেশ করুন</button>
-        </div>
-
-        <div id="userControls" class="hidden">
-            <div class="panel-heading">
-                <h2>ইউজার সাপোর্ট</h2>
-                <button class="btn-red" onclick="logoutUserPanel()">লগআউট</button>
-            </div>
-            <div class="success-box">স্বাগতম ইউজার প্যানেলে!</div>
-            <h3>শিক্ষার্থীদের সমস্যা ও চ্যাট বক্স</h3>
-            <div id="userPanelComplaintsList"></div>
-        </div>
-    </div>
-
-    <!-- ডেভেলপার -->
-    <div id="developer-panel" class="section">
-        <h2>🔒 ডেভেলপার প্যানেল (Super Admin)</h2>
-
-        <div id="devAuth" class="card">
-            <div class="warning-box">
-                Developer PIN দিয়ে ডেমো প্যানেল আনলক করুন।
-            </div>
-            <div class="form-group" style="margin-top:15px">
-                <label for="devPassInput">সিক্রেট PIN</label>
-                <input type="password" id="devPassInput" placeholder="PIN কোড দিন">
-            </div>
-            <button class="btn-red" onclick="loginDeveloper()">আনলক করুন</button>
-        </div>
-
-        <div id="devControls" class="hidden">
-            <div class="panel-heading">
-                <h2>🔓 Developer Control Center</h2>
-                <button class="btn-red" onclick="logoutDeveloper()">লগআউট</button>
-            </div>
-
-            <div class="success-box">Developer ডেমো প্যানেল চালু হয়েছে।</div>
-            <div id="developerStats" class="stat-grid"></div>
-
-            <hr>
-            <h3>১. সাইটের লেখা ও পেমেন্ট নম্বর</h3>
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="devFloatingTextInput">ভাসমান টেক্সট</label>
-                    <input type="text" id="devFloatingTextInput">
-                </div>
-                <div class="form-group">
-                    <label for="devBkashNumber">বিকাশ নম্বর</label>
-                    <input type="text" id="devBkashNumber">
-                </div>
-            </div>
-
-            <hr>
-            <h3>২. ইউজার অ্যাকাউন্ট তৈরি</h3>
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="newPanelUser">ইউজারনেম</label>
-                    <input type="text" id="newPanelUser">
-                </div>
-                <div class="form-group">
-                    <label for="newPanelPass">পাসওয়ার্ড</label>
-                    <input type="password" id="newPanelPass">
-                </div>
-            </div>
-            <button onclick="createPanelUser()">ইউজার অ্যাকাউন্ট তৈরি করুন</button>
-            <ul id="activePanelUsersList"></ul>
-
-            <hr>
-            <h3>৩. Moderator অ্যাকাউন্ট তৈরি</h3>
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="newModUser">Moderator ইউজারনেম</label>
-                    <input type="text" id="newModUser">
-                </div>
-                <div class="form-group">
-                    <label for="newModPass">Moderator পাসওয়ার্ড</label>
-                    <input type="password" id="newModPass">
-                </div>
-            </div>
-            <button onclick="createModerator()">Moderator যোগ করুন</button>
-            <ul id="activeModsList"></ul>
-
-            <hr>
-            <h3>৪. নোটিশ প্রকাশ ও ছবি যুক্ত করা</h3>
-            <div class="card">
-                <div class="form-group">
-                    <label for="devNoticeTitle">নোটিশ শিরোনাম *</label>
-                    <input type="text" id="devNoticeTitle" maxlength="180">
-                </div>
-                <div class="form-group">
-                    <label for="devNoticeBody">নোটিশ বিস্তারিত *</label>
-                    <textarea id="devNoticeBody" rows="4" maxlength="6000"></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="devNoticeImage">নোটিশের ছবি (ঐচ্ছিক)</label>
-                    <input type="file" id="devNoticeImage" accept="image/*">
-                    <p class="small-text">ছবি 700 KB-এর মধ্যে রাখুন। বড় ছবি হলে আগে ছোট করে নিন।</p>
-                </div>
-                <button onclick="addNewNoticeFromDev()">নোটিশ পাবলিশ করুন</button>
-            </div>
-
-            <div id="devNoticeManage"></div>
-
-            <hr>
-            <h3>৫. ফুটার কন্টাক্ট টেক্সট</h3>
-            <div class="form-group">
-                <label for="devFooterText">ফুটার টেক্সট</label>
-                <textarea id="devFooterText" rows="2"></textarea>
-            </div>
-
-            <button onclick="saveAllDevSettings()" class="btn-green" style="width:100%;font-size:17px">
-                সব সেটিংস সেভ করুন
-            </button>
-        </div>
-    </div>
-
-</div>
-
-<div class="container" style="padding:10px;background:transparent;box-shadow:none">
-    <div id="customFooterArea" class="footer-info">
-        অধ্যাপক আব্দুল মজিদ কলেজ, রামচন্দ্রপুর, মুরাদনগর, কুমিল্লা।
-    </div>
-</div>
+<footer>
+ © <span id="year"></span> অধ্যাপক আব্দুল মজিদ কলেজ | সকল স্বত্ব সংরক্ষিত
+</footer>
 
 <script>
-'use strict';
+const KEY="amc_college_demo_v2";
 
-/* =====================================================
-   মূল ডেটা: আগের LocalStorage key-গুলো রাখা হয়েছে
-===================================================== */
+const initial={
+ students:[],notices:[
+  {title:"কলেজের ওয়েবসাইটে স্বাগতম",body:"আমাদের কলেজ পোর্টালে আপনাকে স্বাগতম। নিয়মিত নোটিশ দেখুন।",date:new Date().toLocaleDateString("bn-BD")}
+ ],
+ results:[],teachers:[],staff:[],accounts:[],settings:{
+  college:"অধ্যাপক আব্দুল মজিদ কলেজ",
+  address:"রামচন্দ্রপুর, মুরাদনগর, কুমিল্লা"
+ }
+};
 
-const SECRET_DEV_PIN = "998877";
-
-function readData(key, fallback) {
-    try {
-        const data = localStorage.getItem(key);
-        return data === null ? fallback : JSON.parse(data);
-    } catch (e) {
-        return fallback;
-    }
+function loadData(){
+ try{return {...structuredClone(initial),...JSON.parse(localStorage.getItem(KEY)||"{}")}}
+ catch(e){return structuredClone(initial)}
+}
+let db=loadData();
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function id(){return "AMC"+Date.now().toString().slice(-7)}
+function escapeHTML(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showPage(page,button){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ window.scrollTo(0,0);
+ renderAll();
+}
+function msg(el,text,color="green"){
+ document.getElementById(el).innerHTML=`<p style="color:${color};font-weight:bold">${escapeHTML(text)}</p>`;
 }
 
-let studentsDatabase = readData('studentsDB', []);
-let moderatorsDatabase = readData('moderatorsDB', [{user:"admin",pass:"1234"}]);
-let panelUsersDatabase = readData('panelUsersDB', [{user:"user1",pass:"1234"}]);
-let complaintsList = readData('complaintsDB', []);
-let noticeList = readData('noticeDB', [
-    {id:Date.now(),title:"২০২৬ শিক্ষাবর্ষের ভর্তি চলছে",body:"অনলাইন ভর্তি ফরম পূরণ করুন।",image:""}
-]);
+document.getElementById("admissionForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const f=new FormData(e.target);
+ const s=Object.fromEntries(f.entries());
+ s.id=id();s.status="Pending";s.created=new Date().toLocaleDateString("bn-BD");
+ db.students.push(s);save();e.target.reset();
+ msg("admissionMessage","আবেদন গ্রহণ করা হয়েছে। আপনার Application ID: "+s.id);
+});
 
-let devBkash = localStorage.getItem('devBkash') || "01713422046 (Personal)";
-let floatingTextVal = localStorage.getItem('floatingTextVal') || "This website made by Nahid";
-let footerTextVal = localStorage.getItem('footerText') || "অধ্যাপক আব্দুল মজিদ কলেজ, রামচন্দ্রপুর, মুরাদনগর, কুমিল্লা।";
-let activeRoleCounter = parseInt(localStorage.getItem('activeRoleCounter'),10) || 1;
-let serialCounter = parseInt(localStorage.getItem('serialCounter'),10) || 1;
+function renderAll(){
+ document.getElementById("totalStudents").textContent=db.students.length;
+ document.getElementById("totalNotices").textContent=db.notices.length;
+ document.getElementById("adminStudentCount").textContent=db.students.length;
+ document.getElementById("adminNoticeCount").textContent=db.notices.length;
+ document.getElementById("devStudents").textContent=db.students.length;
+ document.getElementById("devUsers").textContent=db.accounts.length;
+ document.getElementById("devNotices").textContent=db.notices.length;
 
-let developerLoggedIn = false;
-let moderatorLoggedIn = false;
-let userPanelLoggedIn = false;
+ const noticeHTML=db.notices.map(n=>`<div class="notice"><strong>${escapeHTML(n.title)}</strong><span class="muted">${escapeHTML(n.date||"")}</span><p>${escapeHTML(n.body)}</p></div>`).join("")||'<div class="empty">এখনো কোনো নোটিশ নেই।</div>';
+ document.getElementById("noticeList").innerHTML=noticeHTML;
+ document.getElementById("homeNotices").innerHTML=db.notices.slice(-3).reverse().map(n=>`<div class="notice"><strong>${escapeHTML(n.title)}</strong><p class="muted">${escapeHTML(n.date||"")}</p></div>`).join("")||'<p class="empty">কোনো নোটিশ নেই।</p>';
 
-/* নিরাপদ HTML টেক্সট */
-function esc(value) {
-    return String(value ?? '').replace(/[&<>"']/g, function(ch) {
-        return {
-            '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-        }[ch];
-    });
+ document.getElementById("adminStudents").innerHTML=db.students.map(s=>`<tr><td>${escapeHTML(s.id)}</td><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.phone)}</td><td>${escapeHTML(s.group)}</td><td>${escapeHTML(s.status)}</td><td><button class="btn small-btn" onclick="changeStatus('${s.id}')">স্ট্যাটাস</button></td></tr>`).join("");
+ document.getElementById("modStudents").innerHTML=db.students.map(s=>`<tr><td>${escapeHTML(s.id)}</td><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.group)}</td><td>${escapeHTML(s.status)}</td><td><button class="btn small-btn" onclick="changeStatus('${s.id}')">পরিবর্তন</button></td></tr>`).join("");
+ document.getElementById("accountRows").innerHTML=db.accounts.map((a,i)=>`<tr><td>${escapeHTML(a.name)}</td><td>${escapeHTML(a.username)}</td><td>${escapeHTML(a.role)}</td><td><button class="btn red small-btn" onclick="deleteAccount(${i})">মুছুন</button> <button class="btn light small-btn" onclick="resetAccountPassword(${i})">Password Reset</button></td></tr>`).join("");
+ document.getElementById("teacherList").innerHTML=db.teachers.length?db.teachers.map(t=>`<div class="card"><h3>${escapeHTML(t.name)}</h3><p>${escapeHTML(t.subject)}</p></div>`).join(""):'<div class="card">শিক্ষকদের তথ্য Developer/Admin যোগ করতে পারবেন।</div>';
+ document.getElementById("staffList").innerHTML=db.staff.map(t=>`<p>${escapeHTML(t.name)} — ${escapeHTML(t.role)}</p>`).join("")||"স্টাফের তথ্য এখনো যোগ করা হয়নি।";
+ document.getElementById("settingCollege").value=db.settings.college;
+ document.getElementById("settingAddress").value=db.settings.address;
+ document.querySelector("header h2").textContent=db.settings.college;
+ document.querySelector(".brand small").textContent=db.settings.address+" | EIIN: 106061";
 }
-
-function saveDB() {
-    localStorage.setItem('studentsDB', JSON.stringify(studentsDatabase));
-    localStorage.setItem('moderatorsDB', JSON.stringify(moderatorsDatabase));
-    localStorage.setItem('panelUsersDB', JSON.stringify(panelUsersDatabase));
-    localStorage.setItem('complaintsDB', JSON.stringify(complaintsList));
-    localStorage.setItem('noticeDB', JSON.stringify(noticeList));
-    localStorage.setItem('devBkash', devBkash);
-    localStorage.setItem('floatingTextVal', floatingTextVal);
-    localStorage.setItem('footerText', footerTextVal);
-    localStorage.setItem('activeRoleCounter', String(activeRoleCounter));
-    localStorage.setItem('serialCounter', String(serialCounter));
+function addNotice(){
+ const title=document.getElementById("newNoticeTitle").value.trim();
+ const body=document.getElementById("newNoticeBody").value.trim();
+ if(!title||!body)return alert("শিরোনাম ও বিস্তারিত লিখুন।");
+ db.notices.push({title,body,date:new Date().toLocaleDateString("bn-BD")});
+ save();document.getElementById("newNoticeTitle").value="";document.getElementById("newNoticeBody").value="";
+ alert("নোটিশ প্রকাশ হয়েছে।");
 }
-
-function updateUI() {
-    document.getElementById('screenFloatingText').textContent = floatingTextVal;
-    document.getElementById('devFloatingTextInput').value = floatingTextVal;
-    document.getElementById('devBkashNumber').value = devBkash;
-    document.getElementById('devFooterText').value = footerTextVal;
-    document.getElementById('customFooterArea').textContent = footerTextVal;
-
-    renderNotices();
-    renderStudentTable();
-    renderPublicStudentsByGroup();
-    renderStats();
+function changeStatus(studentId){
+ const s=db.students.find(x=>x.id===studentId);if(!s)return;
+ const choices=["Pending","Approved","Rejected","Inactive","Active"];
+ const next=choices[(choices.indexOf(s.status)+1)%choices.length];
+ s.status=next;save();
 }
-
-window.addEventListener('load', updateUI);
-
-function showSection(id) {
-    document.querySelectorAll('.section').forEach(function(section) {
-        section.classList.remove('active');
-    });
-    const target = document.getElementById(id);
-    if (target) target.classList.add('active');
-    window.scrollTo({top:0,behavior:'smooth'});
+function addResult(){
+ const roll=document.getElementById("newResultRoll").value.trim();
+ const name=document.getElementById("newResultName").value.trim();
+ const gpa=document.getElementById("newResultGpa").value.trim();
+ if(!roll||!name||!gpa)return alert("সব তথ্য পূরণ করুন।");
+ db.results=db.results.filter(r=>r.roll!==roll);
+ db.results.push({roll,name,gpa,exam:"বার্ষিক পরীক্ষা"});
+ save();alert("ফলাফল সংরক্ষণ হয়েছে।");
 }
-
-/* =====================================================
-   ডেভেলপার সেটিংস
-===================================================== */
-
-function loginDeveloper() {
-    const pin = document.getElementById('devPassInput').value;
-    if (pin !== SECRET_DEV_PIN) {
-        alert("❌ ভুল PIN কোড!");
-        return;
-    }
-
-    developerLoggedIn = true;
-    moderatorLoggedIn = false;
-
-    document.getElementById('devAuth').classList.add('hidden');
-    document.getElementById('devControls').classList.remove('hidden');
-
-    renderModeratorsList();
-    renderPanelUsersList();
-    renderNotices();
-    renderStats();
-    alert("Developer প্যানেল চালু হয়েছে।");
+function searchResult(){
+ const roll=document.getElementById("resultRoll").value.trim();
+ const r=db.results.find(x=>x.roll===roll);
+ document.getElementById("resultOutput").innerHTML=r?`<div class="card"><h3>${escapeHTML(r.name)}</h3><p>রোল: ${escapeHTML(r.roll)}</p><h2>GPA: ${escapeHTML(r.gpa)}</h2></div>`:'<p class="muted">কোনো ফলাফল পাওয়া যায়নি।</p>';
 }
-
-function logoutDeveloper() {
-    developerLoggedIn = false;
-    document.getElementById('devAuth').classList.remove('hidden');
-    document.getElementById('devControls').classList.add('hidden');
-    document.getElementById('devPassInput').value = '';
-    alert("Developer প্যানেল থেকে লগআউট হয়েছে।");
+function studentLogin(){
+ const sid=document.getElementById("studentId").value.trim();
+ const s=db.students.find(x=>x.id===sid);
+ document.getElementById("studentOutput").innerHTML=s?`<div class="card"><h3>${escapeHTML(s.name)}</h3><p>Application ID: ${escapeHTML(s.id)}</p><p>বিভাগ: ${escapeHTML(s.group)}</p><p>স্ট্যাটাস: ${escapeHTML(s.status)}</p></div>`:'<p class="muted">তথ্য পাওয়া যায়নি।</p>';
 }
-
-function saveAllDevSettings() {
-    if (!developerLoggedIn) {
-        alert("Developer হিসেবে লগইন করুন।");
-        return;
-    }
-
-    devBkash = document.getElementById('devBkashNumber').value.trim();
-    floatingTextVal = document.getElementById('devFloatingTextInput').value.trim();
-    footerTextVal = document.getElementById('devFooterText').value.trim();
-
-    saveDB();
-    updateUI();
-    alert("✅ সেটিংস সেভ হয়েছে!");
+function login(role){
+ const u=document.getElementById(role==="admin"?"adminUser":"modUser").value.trim();
+ const p=document.getElementById(role==="admin"?"adminPass":"modPass").value;
+ const a=db.accounts.find(x=>x.username===u&&x.password===p&&x.role===role);
+ if(!a)return alert("লগইন তথ্য সঠিক নয়।");
+ document.getElementById(role==="admin"?"adminLogin":"modLogin").classList.add("hidden");
+ document.getElementById(role==="admin"?"adminPanel":"modPanel").classList.remove("hidden");
+ renderAll();
 }
-
-/* ইউজার তৈরি: Developer only */
-function createPanelUser() {
-    if (!developerLoggedIn) return alert("Developer অনুমতি প্রয়োজন।");
-
-    const u = document.getElementById('newPanelUser').value.trim();
-    const p = document.getElementById('newPanelPass').value;
-
-    if (!u || !p) return alert("ইউজারনেম ও পাসওয়ার্ড দিন।");
-    if (panelUsersDatabase.some(x => x.user === u)) return alert("এই ইউজারনেম আগে থেকেই আছে।");
-
-    panelUsersDatabase.push({user:u,pass:p});
-    saveDB();
-    renderPanelUsersList();
-
-    document.getElementById('newPanelUser').value = '';
-    document.getElementById('newPanelPass').value = '';
-    alert("ইউজার অ্যাকাউন্ট তৈরি হয়েছে!");
+function logout(role){
+ document.getElementById(role==="admin"?"adminLogin":"modLogin").classList.remove("hidden");
+ document.getElementById(role==="admin"?"adminPanel":"modPanel").classList.add("hidden");
 }
-
-function renderPanelUsersList() {
-    const ul = document.getElementById('activePanelUsersList');
-    ul.innerHTML = '';
-
-    panelUsersDatabase.forEach(function(usr,index) {
-        const li = document.createElement('li');
-        li.style.marginBottom = '7px';
-        li.textContent = 'ইউজার: ' + usr.user + ' ';
-
-        const btn = document.createElement('button');
-        btn.className = 'del-btn';
-        btn.textContent = 'ডিলিট';
-        btn.onclick = function() {
-            if (!developerLoggedIn) return;
-            if (!confirm('এই ইউজার অ্যাকাউন্ট মুছবেন?')) return;
-            panelUsersDatabase.splice(index,1);
-            saveDB();
-            renderPanelUsersList();
-        };
-
-        li.appendChild(btn);
-        ul.appendChild(li);
-    });
+function developerLogin(){
+ if(document.getElementById("devPass").value!==getDevPassword())return alert("Developer Password সঠিক নয়।");
+ document.getElementById("devLogin").classList.add("hidden");
+ document.getElementById("devPanel").classList.remove("hidden");
+ renderAll();
 }
-
-/* Moderator তৈরি: Developer only */
-function createModerator() {
-    if (!developerLoggedIn) return alert("Developer অনুমতি প্রয়োজন।");
-
-    const u = document.getElementById('newModUser').value.trim();
-    const p = document.getElementById('newModPass').value;
-
-    if (!u || !p) return alert("ইউজারনেম ও পাসওয়ার্ড দিন।");
-    if (moderatorsDatabase.some(x => x.user === u)) return alert("এই Moderator ইউজারনেম আগে থেকেই আছে।");
-
-    moderatorsDatabase.push({user:u,pass:p});
-    saveDB();
-    renderModeratorsList();
-
-    document.getElementById('newModUser').value = '';
-    document.getElementById('newModPass').value = '';
-    alert("Moderator যোগ হয়েছে!");
+function getDevPassword(){return localStorage.getItem("amc_dev_password")||"Nahid@2026"}
+function developerLogout(){
+ document.getElementById("devPanel").classList.add("hidden");
+ document.getElementById("devLogin").classList.remove("hidden");
+ document.getElementById("devPass").value="";
 }
-
-function renderModeratorsList() {
-    const ul = document.getElementById('activeModsList');
-    ul.innerHTML = '';
-
-    moderatorsDatabase.forEach(function(mod,index) {
-        const li = document.createElement('li');
-        li.style.marginBottom = '7px';
-        li.textContent = 'Moderator: ' + mod.user + ' ';
-
-        if (index !== 0) {
-            const btn = document.createElement('button');
-            btn.className = 'del-btn';
-            btn.textContent = 'ডিলিট';
-            btn.onclick = function() {
-                if (!developerLoggedIn) return;
-                if (!confirm('এই Moderator অ্যাকাউন্ট মুছবেন?')) return;
-                moderatorsDatabase.splice(index,1);
-                saveDB();
-                renderModeratorsList();
-            };
-            li.appendChild(btn);
-        } else {
-            const label = document.createElement('span');
-            label.className = 'small-text';
-            label.textContent = '(ডিফল্ট অ্যাকাউন্ট)';
-            li.appendChild(label);
-        }
-
-        ul.appendChild(li);
-    });
+function createAccount(){
+ const name=document.getElementById("createName").value.trim();
+ const username=document.getElementById("createUsername").value.trim();
+ const password=document.getElementById("createPassword").value;
+ const role=document.getElementById("createRole").value;
+ if(!name||!username||password.length<6)return alert("নাম, Username ও অন্তত ৬ অক্ষরের Password দিন।");
+ if(db.accounts.some(a=>a.username===username))return alert("এই Username আগে থেকেই আছে।");
+ db.accounts.push({name,username,password,role});save();
+ ["createName","createUsername","createPassword"].forEach(x=>document.getElementById(x).value="");
+ alert("অ্যাকাউন্ট তৈরি হয়েছে।");
 }
-
-/* =====================================================
-   ভর্তি ফর্ম
-===================================================== */
-
-function handleAdmission(e) {
-    e.preventDefault();
-
-    const currentYear = new Date().getFullYear();
-    const formattedSerial = String(serialCounter).padStart(3,'0');
-    const generatedStudentId = `${currentYear}${formattedSerial}`;
-
-    const studentData = {
-        id:generatedStudentId,
-        name:document.getElementById('studentName').value.trim(),
-        father:document.getElementById('fatherName').value.trim(),
-        mother:document.getElementById('motherName').value.trim(),
-        mobile:document.getElementById('mobile').value.trim(),
-        group:document.getElementById('group').value,
-        roll:document.getElementById('sscRoll').value,
-        gpa:document.getElementById('sscGpa').value,
-        status:'Inactive',
-        assignedRoll:null,
-        feeInfo:'বকেয়া নেই',
-        paymentStatus:'পেমেন্ট করা হয়নি',
-        trxInfo:'',
-        paymentRecords:[]
-    };
-
-    studentsDatabase.push(studentData);
-    serialCounter++;
-
-    saveDB();
-    renderStudentTable();
-    renderPublicStudentsByGroup();
-    renderStats();
-
-    document.getElementById('admissionResult').innerHTML =
-        `<div class="warning-box">
-        🎉 আবেদন জমা হয়েছে! স্টুডেন্ট আইডি:
-        <b>${esc(generatedStudentId)}</b>
-        <br>আবেদনটি এখন Inactive। Moderator কর্তৃক Active হলে লগইন করতে পারবেন।
-        </div>`;
-
-    document.getElementById('admissionForm').reset();
+function deleteAccount(i){
+ if(!confirm("এই অ্যাকাউন্টটি মুছে ফেলবেন?"))return;
+ db.accounts.splice(i,1);save();
 }
-
-/* =====================================================
-   স্টুডেন্ট টেবিল ও Moderator ড্যাশবোর্ড
-===================================================== */
-
-function renderStats() {
-    const total = studentsDatabase.length;
-    const active = studentsDatabase.filter(s => s.status === 'Active').length;
-    const inactive = studentsDatabase.filter(s => s.status === 'Inactive').length;
-    const paid = studentsDatabase.filter(s => String(s.paymentStatus||'').includes('ভেরিফাইড')).length;
-
-    const html = `
-        <div class="stat-card"><span>মোট আবেদন</span><strong>${total}</strong></div>
-        <div class="stat-card"><span>Active</span><strong>${active}</strong></div>
-        <div class="stat-card"><span>Inactive</span><strong>${inactive}</strong></div>
-        <div class="stat-card"><span>ভেরিফাইড পেমেন্ট</span><strong>${paid}</strong></div>`;
-
-    document.getElementById('moderatorStats').innerHTML = html;
-    document.getElementById('developerStats').innerHTML = html;
+function resetAccountPassword(i){
+ const p=prompt("নতুন Password লিখুন (অন্তত ৬ অক্ষর):");
+ if(!p||p.length<6)return alert("সঠিক Password দিন।");
+ db.accounts[i].password=p;save();alert("Password পরিবর্তন হয়েছে।");
 }
-
-function renderStudentTable(dataToRender = studentsDatabase) {
-    const tbody = document.getElementById('studentTableBody');
-    if (!tbody) return;
-
-    tbody.innerHTML = '';
-
-    if (!dataToRender.length) {
-        tbody.innerHTML = '<tr><td colspan="8">কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>';
-        return;
-    }
-
-    dataToRender.forEach(function(std) {
-        const index = studentsDatabase.indexOf(std);
-        const badgeClass =
-            std.status === 'Active' ? 'bg-active' :
-            std.status === 'Banned' ? 'bg-banned' : 'bg-inactive';
-
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td><b>${esc(std.id)}</b></td>
-            <td>
-                <input type="text" value="${esc(std.name)}" id="editName_${index}">
-            </td>
-            <td>পিতা: ${esc(std.father)}<br>মাতা: ${esc(std.mother)}</td>
-            <td>${esc(std.mobile)}</td>
-            <td>${esc(std.group)}</td>
-            <td>রোল: ${esc(std.assignedRoll || '-')}<br>GPA: ${esc(std.gpa)}</td>
-            <td>
-                <b>ফি:</b> ${esc(std.feeInfo || 'বকেয়া নেই')}<br>
-                <b>পেমেন্ট:</b> ${esc(std.paymentStatus || 'পেমেন্ট করা হয়নি')}
-                ${std.trxInfo ? `<br><small>${esc(std.trxInfo)}</small>` : ''}
-            </td>
-            <td>
-                <span class="status-badge ${badgeClass}">${esc(std.status)}</span><br>
-                <button class="btn-small" onclick="saveStudentEdit(${index})">নাম সেভ</button>
-                <button class="btn-small btn-green" onclick="changeStatus(${index},'Active')">Active</button>
-                <button class="btn-small btn-gold" onclick="changeStatus(${index},'Inactive')">Inactive</button>
-                <button class="btn-small btn-blue" onclick="verifyPayment(${index})">পেমেন্ট Accept</button>
-                <button class="btn-small btn-red" onclick="rejectPayment(${index})">পেমেন্ট Reject</button>
-                <button class="btn-small btn-red" onclick="deleteStudent(${index})">ডিলিট</button>
-            </td>`;
-        tbody.appendChild(tr);
-    });
+function changeDevPassword(){
+ const old=document.getElementById("oldDevPass").value;
+ const next=document.getElementById("newDevPass").value;
+ const confirmPass=document.getElementById("confirmDevPass").value;
+ if(old!==getDevPassword())return alert("বর্তমান Password সঠিক নয়।");
+ if(next.length<8)return alert("নতুন Password অন্তত ৮ অক্ষরের হতে হবে।");
+ if(next!==confirmPass)return alert("দুইটি Password মিলছে না।");
+ localStorage.setItem("amc_dev_password",next);
+ ["oldDevPass","newDevPass","confirmDevPass"].forEach(x=>document.getElementById(x).value="");
+ alert("Developer Password পরিবর্তন হয়েছে।");
 }
-
-function saveStudentEdit(index) {
-    if (!moderatorLoggedIn && !developerLoggedIn) return;
-
-    const input = document.getElementById(`editName_${index}`);
-    if (!input) return;
-
-    studentsDatabase[index].name = input.value.trim();
-    saveDB();
-    renderPublicStudentsByGroup();
-    alert("শিক্ষার্থীর নাম আপডেট হয়েছে।");
+function saveSettings(){
+ db.settings.college=document.getElementById("settingCollege").value.trim()||initial.settings.college;
+ db.settings.address=document.getElementById("settingAddress").value.trim()||initial.settings.address;
+ save();alert("সেটিংস সংরক্ষণ হয়েছে।");
 }
-
-function changeStatus(index,newStatus) {
-    if (!moderatorLoggedIn && !developerLoggedIn) return;
-
-    if (newStatus === 'Active' && !studentsDatabase[index].assignedRoll) {
-        studentsDatabase[index].assignedRoll = activeRoleCounter++;
-    }
-
-    studentsDatabase[index].status = newStatus;
-    saveDB();
-    renderStudentTable();
-    renderPublicStudentsByGroup();
-    renderStats();
+function exportData(){
+ const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="college-backup.json";a.click();
+ URL.revokeObjectURL(url);
 }
-
-function deleteStudent(index) {
-    if (!moderatorLoggedIn && !developerLoggedIn) return;
-    if (!confirm("এই শিক্ষার্থীর রেকর্ড মুছে ফেলতে চান?")) return;
-
-    studentsDatabase.splice(index,1);
-    saveDB();
-    renderStudentTable();
-    renderPublicStudentsByGroup();
-    renderStats();
+function resetDemo(){
+ if(!confirm("সব ডেমো ডেটা মুছে ফেলবেন?"))return;
+ localStorage.removeItem(KEY);db=structuredClone(initial);save();alert("ডেমো ডেটা রিসেট হয়েছে।");
 }
-
-function verifyPayment(index) {
-    if (!moderatorLoggedIn && !developerLoggedIn) return;
-
-    const std = studentsDatabase[index];
-    std.paymentStatus = "পেমেন্ট সফল ও ভেরিফাইড";
-    std.paymentVerified = true;
-
-    if (std.paymentRecords && std.paymentRecords.length) {
-        const pending = std.paymentRecords.filter(p => p.status === 'Pending');
-        pending.forEach(p => p.status = 'Accepted');
-    }
-
-    saveDB();
-    renderStudentTable();
-    renderStats();
-    alert("পেমেন্ট Accept করা হয়েছে।");
-}
-
-function rejectPayment(index) {
-    if (!moderatorLoggedIn && !developerLoggedIn) return;
-
-    studentsDatabase[index].paymentStatus = "পেমেন্ট Reject করা হয়েছে";
-    studentsDatabase[index].paymentVerified = false;
-
-    if (studentsDatabase[index].paymentRecords) {
-        studentsDatabase[index].paymentRecords
-            .filter(p => p.status === 'Pending')
-            .forEach(p => p.status = 'Rejected');
-    }
-
-    saveDB();
-    renderStudentTable();
-    renderStats();
-    alert("পেমেন্ট Reject করা হয়েছে।");
-}
-
-function searchStudentData() {
-    if (!moderatorLoggedIn && !developerLoggedIn) return;
-
-    const query = document.getElementById('searchStudentInput').value.toLowerCase();
-
-    const filtered = studentsDatabase.filter(function(s) {
-        return String(s.id).toLowerCase().includes(query) ||
-            String(s.name).toLowerCase().includes(query) ||
-            String(s.mobile).toLowerCase().includes(query) ||
-            String(s.assignedRoll || '').toLowerCase().includes(query);
-    });
-
-    renderStudentTable(filtered);
-}
-
-function applyMonthlyFeeToAll() {
-    if (!moderatorLoggedIn && !developerLoggedIn) return;
-
-    const month = document.getElementById('feeMonthName').value.trim();
-    const amount = document.getElementById('feeAmount').value;
-
-    if (!month || amount === '' || Number(amount) < 0) {
-        alert("মাসের নাম ও সঠিক টাকার পরিমাণ দিন।");
-        return;
-    }
-
-    studentsDatabase.forEach(function(s) {
-        s.feeInfo = `${month}: ${amount}৳ বকেয়া`;
-        if (!String(s.paymentStatus||'').includes('ভেরিফাইড')) {
-            s.paymentStatus = "পেমেন্ট বকেয়া";
-        }
-    });
-
-    saveDB();
-    renderStudentTable();
-    alert("সকল শিক্ষার্থীর জন্য ফি নির্ধারণ করা হয়েছে।");
-}
-
-/* Moderator লগইন */
-function loginAdmin() {
-    const u = document.getElementById('adminUser').value.trim();
-    const p = document.getElementById('adminPass').value;
-
-    const valid = moderatorsDatabase.some(m => m.user === u && m.pass === p);
-
-    if (!valid) {
-        alert("❌ ভুল Moderator ইউজারনেম বা পাসওয়ার্ড!");
-        return;
-    }
-
-    moderatorLoggedIn = true;
-    developerLoggedIn = false;
-
-    document.getElementById('adminAuth').classList.add('hidden');
-    document.getElementById('dashboard').classList.remove('hidden');
-
-    renderStudentTable();
-    renderStats();
-}
-
-function logoutModerator() {
-    moderatorLoggedIn = false;
-    document.getElementById('adminAuth').classList.remove('hidden');
-    document.getElementById('dashboard').classList.add('hidden');
-    document.getElementById('adminPass').value = '';
-    document.getElementById('adminUser').value = '';
-    alert("Moderator প্যানেল থেকে লগআউট হয়েছে।");
-}
-
-/* =====================================================
-   বিভাগভিত্তিক শিক্ষার্থী তালিকা
-===================================================== */
-
-function renderPublicStudentsByGroup() {
-    const sci = document.getElementById('sciStudentsContainer');
-    const arts = document.getElementById('artsStudentsContainer');
-    const com = document.getElementById('comStudentsContainer');
-    if (!sci) return;
-
-    const activeStudents = studentsDatabase.filter(s => s.status === 'Active');
-
-    const sciList = activeStudents.filter(s => s.group === 'বিজ্ঞান');
-    const artsList = activeStudents.filter(s => s.group === 'মানবিক');
-    const comList = activeStudents.filter(s => s.group === 'ব্যবসায় শিক্ষা');
-
-    sci.innerHTML = sciList.length ? makeStudentTableHTML(sciList) : "বিজ্ঞান বিভাগে কোনো Active শিক্ষার্থী নেই।";
-    arts.innerHTML = artsList.length ? makeStudentTableHTML(artsList) : "মানবিক বিভাগে কোনো Active শিক্ষার্থী নেই।";
-    com.innerHTML = comList.length ? makeStudentTableHTML(comList) : "ব্যবসায় শিক্ষা বিভাগে কোনো Active শিক্ষার্থী নেই।";
-}
-
-function makeStudentTableHTML(list) {
-    let html = '<div class="table-wrap"><table><thead><tr><th>রোল</th><th>নাম</th><th>আইডি</th></tr></thead><tbody>';
-    list.forEach(function(s) {
-        html += `<tr><td>${esc(s.assignedRoll)}</td><td>${esc(s.name)}</td><td>${esc(s.id)}</td></tr>`;
-    });
-    html += '</tbody></table></div>';
-    return html;
-}
-
-/* =====================================================
-   স্টুডেন্ট লগইন, পেমেন্ট ও চ্যাট
-===================================================== */
-
-function handleStudentLogin(e) {
-    e.preventDefault();
-
-    const inputId = document.getElementById('loginStudentId').value.trim();
-    const student = studentsDatabase.find(s => s.id === inputId);
-    const profileDiv = document.getElementById('studentProfile');
-
-    if (!student || student.status !== 'Active') {
-        profileDiv.innerHTML = '<div class="warning-box">⚠️ আইডি সঠিক নয় অথবা আপনার অ্যাকাউন্ট এখনো Active করা হয়নি।</div>';
-        return;
-    }
-
-    profileDiv.innerHTML = `
-        <div class="success-box">
-            <h3>স্টুডেন্ট প্যানেল</h3>
-            <p><b>নাম:</b> ${esc(student.name)}</p>
-            <p><b>আইডি:</b> ${esc(student.id)} | <b>রোল:</b> ${esc(student.assignedRoll)}</p>
-            <p><b>ফি অবস্থা:</b> ${esc(student.feeInfo)}</p>
-            <p><b>পেমেন্ট স্ট্যাটাস:</b> ${esc(student.paymentStatus)}</p>
-
-            <div class="card">
-                <h4>বিকাশ পেমেন্ট তথ্য</h4>
-                <p>নম্বর: <b>${esc(devBkash)}</b></p>
-                <input type="text" id="paySenderNo" placeholder="আপনার বিকাশ নম্বর" style="margin-bottom:8px">
-                <input type="text" id="payTrxId" placeholder="TrxID" style="margin-bottom:8px">
-                <button onclick="submitStudentPayment('${esc(student.id)}')" class="btn-green">পেমেন্ট তথ্য সাবমিট</button>
-                <p class="small-text">এই ফর্ম শুধু পেমেন্টের তথ্য জমা রাখে; এটি নিজে থেকে টাকা পাঠায় বা যাচাই করে না।</p>
-            </div>
-
-            <hr>
-            <h4>সহায়তা বা সমস্যা (চ্যাট বক্স)</h4>
-            <div class="chat-box" id="studentChatBox_${esc(student.id)}"></div>
-            <input type="text" id="studentChatInput" placeholder="আপনার মেসেজ লিখুন..." maxlength="1000" style="margin-bottom:8px">
-            <button onclick="sendStudentChat('${esc(student.id)}')" class="btn-blue">মেসেজ পাঠান</button>
-
-            <div id="studentPaymentHistory"></div>
-        </div>
-    `;
-
-    renderStudentChat(student.id);
-    renderStudentPaymentHistory(student);
-}
-
-function submitStudentPayment(stdId) {
-    const s = studentsDatabase.find(x => x.id === stdId);
-    if (!s) return;
-
-    const no = document.getElementById('paySenderNo').value.trim();
-    const trx = document.getElementById('payTrxId').value.trim();
-
-    if (!no || !trx) {
-        alert("বিকাশ নম্বর ও TrxID দিন।");
-        return;
-    }
-
-    s.paymentStatus = "পেমেন্ট জমা হয়েছে (যাচাই চলছে)";
-    s.trxInfo = `নম্বর: ${no}, TrxID: ${trx}`;
-    s.paymentRecords = s.paymentRecords || [];
-    s.paymentRecords.push({
-        phone:no,
-        trx:trx,
-        status:'Pending',
-        date:new Date().toLocaleString('bn-BD')
-    });
-
-    saveDB();
-    alert("পেমেন্ট তথ্য জমা হয়েছে। Moderator যাচাই করার পর স্ট্যাটাস আপডেট হবে।");
-
-    const student = studentsDatabase.find(x => x.id === stdId);
-    renderStudentPaymentHistory(student);
-}
-
-function renderStudentPaymentHistory(student) {
-    const box = document.getElementById('studentPaymentHistory');
-    if (!box) return;
-
-    const records = student.paymentRecords || [];
-    if (!records.length) {
-        box.innerHTML = '<p class="small-text">এখনো পেমেন্ট রেকর্ড নেই।</p>';
-        return;
-    }
-
-    box.innerHTML = '<h4>পেমেন্ট ইতিহাস</h4>' + records.map(function(p) {
-        return `<div class="notice-card">
-            <b>TrxID:</b> ${esc(p.trx)}
-            <br><b>নম্বর:</b> ${esc(p.phone)}
-            <br><b>স্ট্যাটাস:</b> ${esc(p.status)}
-            <br><small>${esc(p.date)}</small>
-        </div>`;
-    }).join('');
-}
-
-function sendStudentChat(stdId) {
-    const input = document.getElementById('studentChatInput');
-    const text = input.value.trim();
-
-    if (!text) return;
-
-    let comp = complaintsList.find(c => c.stdId === stdId);
-    if (!comp) {
-        comp = {id:Date.now(),stdId:stdId,messages:[]};
-        complaintsList.push(comp);
-    }
-
-    comp.messages.push({
-        sender:'student',
-        text:text,
-        date:new Date().toLocaleString('bn-BD')
-    });
-
-    saveDB();
-    renderStudentChat(stdId);
-    input.value = '';
-}
-
-function renderStudentChat(stdId) {
-    const box = document.getElementById(`studentChatBox_${stdId}`);
-    if (!box) return;
-
-    const comp = complaintsList.find(c => c.stdId === stdId);
-
-    if (!comp || !comp.messages.length) {
-        box.innerHTML = 'কোনো চ্যাট হিস্ট্রি নেই।';
-        return;
-    }
-
-    box.innerHTML = comp.messages.map(function(m) {
-        return `<div class="chat-msg ${m.sender === 'student' ? 'chat-student' : 'chat-user'}">
-            <b>${m.sender === 'student' ? 'আপনি' : 'সাপোর্ট'}:</b>
-            ${esc(m.text)}
-        </div>`;
-    }).join('');
-
-    box.scrollTop = box.scrollHeight;
-}
-
-/* =====================================================
-   ইউজার সাপোর্ট প্যানেল
-===================================================== */
-
-function loginUserPanel() {
-    const u = document.getElementById('panelUserLoginName').value.trim();
-    const p = document.getElementById('panelUserLoginPass').value;
-
-    const valid = panelUsersDatabase.some(usr => usr.user === u && usr.pass === p);
-
-    if (!valid) {
-        alert("❌ ভুল ইউজারনেম বা পাসওয়ার্ড!");
-        return;
-    }
-
-    userPanelLoggedIn = true;
-    document.getElementById('userAuth').classList.add('hidden');
-    document.getElementById('userControls').classList.remove('hidden');
-    renderUserPanelComplaints();
-}
-
-function logoutUserPanel() {
-    userPanelLoggedIn = false;
-    document.getElementById('userAuth').classList.remove('hidden');
-    document.getElementById('userControls').classList.add('hidden');
-    document.getElementById('panelUserLoginPass').value = '';
-}
-
-function renderUserPanelComplaints() {
-    const box = document.getElementById('userPanelComplaintsList');
-    if (!box) return;
-
-    if (!complaintsList.length) {
-        box.innerHTML = '<div class="empty-state">কোনো সমস্যা বা চ্যাট নেই।</div>';
-        return;
-    }
-
-    box.innerHTML = '';
-
-    complaintsList.forEach(function(c) {
-        const chatHtml = c.messages.map(function(m) {
-            return `<div class="chat-msg ${m.sender === 'student' ? 'chat-student' : 'chat-user'}">
-                <b>${m.sender === 'student' ? 'ছাত্র' : 'সাপোর্ট'}:</b> ${esc(m.text)}
-            </div>`;
-        }).join('');
-
-        const wrapper = document.createElement('div');
-        wrapper.className = 'warning-box';
-        wrapper.innerHTML = `
-            স্টুডেন্ট আইডি: <b>${esc(c.stdId)}</b>
-            <div class="chat-box">${chatHtml}</div>
-            <input type="text" id="userReplyInput_${esc(c.stdId)}"
-                   placeholder="উত্তর লিখুন..." maxlength="1000" style="margin-bottom:8px">
-            <div class="chat-actions">
-                <button class="btn-blue" onclick="sendUserReply('${esc(c.stdId)}')">রিপ্লাই পাঠান</button>
-                <button class="del-btn" onclick="deleteComplaint(${Number(c.id)})">সমাধান শেষ (ডিলিট)</button>
-            </div>
-        `;
-        box.appendChild(wrapper);
-    });
-}
-
-function sendUserReply(stdId) {
-    if (!userPanelLoggedIn) return;
-
-    const input = document.getElementById(`userReplyInput_${stdId}`);
-    if (!input) return;
-
-    const text = input.value.trim();
-    if (!text) return;
-
-    const comp = complaintsList.find(c => c.stdId === stdId);
-    if (!comp) return;
-
-    comp.messages.push({
-        sender:'user',
-        text:text,
-        date:new Date().toLocaleString('bn-BD')
-    });
-
-    saveDB();
-    renderUserPanelComplaints();
-}
-
-function deleteComplaint(id) {
-    if (!userPanelLoggedIn) return;
-    if (!confirm("এই সমস্যা/চ্যাট রেকর্ড মুছে ফেলবেন?")) return;
-
-    complaintsList = complaintsList.filter(c => Number(c.id) !== Number(id));
-    saveDB();
-    renderUserPanelComplaints();
-}
-
-/* =====================================================
-   Developer নোটিশ: ছবি, প্রকাশ, ডিলিট
-===================================================== */
-
-function addNewNoticeFromDev() {
-    if (!developerLoggedIn) {
-        alert("শুধু Developer নোটিশ প্রকাশ করতে পারবেন।");
-        return;
-    }
-
-    const title = document.getElementById('devNoticeTitle').value.trim();
-    const body = document.getElementById('devNoticeBody').value.trim();
-    const file = document.getElementById('devNoticeImage').files[0];
-
-    if (!title || !body) {
-        alert("নোটিশের শিরোনাম ও বিস্তারিত লিখুন।");
-        return;
-    }
-
-    function publish(imageData) {
-        noticeList.unshift({
-            id:Date.now(),
-            title:title,
-            body:body,
-            image:imageData || '',
-            date:new Date().toLocaleString('bn-BD')
-        });
-
-        saveDB();
-        renderNotices();
-        renderDeveloperNoticeManager();
-
-        document.getElementById('devNoticeTitle').value = '';
-        document.getElementById('devNoticeBody').value = '';
-        document.getElementById('devNoticeImage').value = '';
-
-        alert("নোটিশ প্রকাশ হয়েছে!");
-    }
-
-    if (file) {
-        if (!file.type.startsWith('image/')) {
-            alert("শুধু ছবি নির্বাচন করুন।");
-            return;
-        }
-
-        if (file.size > 700000) {
-            alert("ছবির আকার 700 KB-এর বেশি। ছোট ছবি নির্বাচন করুন।");
-            return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = function() { publish(reader.result); };
-        reader.onerror = function() { alert("ছবি পড়া যায়নি। আবার চেষ্টা করুন।"); };
-        reader.readAsDataURL(file);
-    } else {
-        publish('');
-    }
-}
-
-function renderNotices() {
-    const container = document.getElementById('noticeContainer');
-    if (!container) return;
-
-    if (!noticeList.length) {
-        container.innerHTML = '<div class="empty-state">এখনো কোনো নোটিশ প্রকাশ করা হয়নি।</div>';
-        return;
-    }
-
-    container.innerHTML = '';
-
-    noticeList.forEach(function(n) {
-        const card = document.createElement('div');
-        card.className = 'notice-card';
-
-        card.innerHTML = `
-            <h3>${esc(n.title)}</h3>
-            <small>${esc(n.date || '')}</small>
-            <p>${esc(n.body)}</p>
-            ${n.image ? `<img class="notice-image" src="${esc(n.image)}" alt="নোটিশের ছবি">` : ''}
-        `;
-
-        /* নোটিশ ডিলিট বাটন কেবল Developer লগইন থাকলে */
-        if (developerLoggedIn) {
-            const del = document.createElement('button');
-            del.className = 'del-btn';
-            del.textContent = 'নোটিশ ডিলিট';
-            del.onclick = function() { deleteNotice(n.id); };
-            card.appendChild(del);
-        }
-
-        container.appendChild(card);
-    });
-}
-
-function renderDeveloperNoticeManager() {
-    const box = document.getElementById('devNoticeManage');
-    if (!box) return;
-
-    if (!developerLoggedIn) {
-        box.innerHTML = '';
-        return;
-    }
-
-    if (!noticeList.length) {
-        box.innerHTML = '<div class="empty-state">কোনো নোটিশ নেই।</div>';
-        return;
-    }
-
-    box.innerHTML = '<h3>প্রকাশিত নোটিশ পরিচালনা</h3>';
-
-    noticeList.forEach(function(n) {
-        const row = document.createElement('div');
-        row.className = 'notice-card';
-
-        row.innerHTML = `
-            <b>${esc(n.title)}</b>
-            <p>${esc(n.body)}</p>
-            ${n.image ? '<span class="status-badge bg-active">ছবি সংযুক্ত</span>' : ''}
-        `;
-
-        const del = document.createElement('button');
-        del.className = 'del-btn';
-        del.textContent = 'এই নোটিশ মুছুন';
-        del.onclick = function() { deleteNotice(n.id); };
-
-        row.appendChild(del);
-        box.appendChild(row);
-    });
-}
-
-function deleteNotice(id) {
-    if (!developerLoggedIn) {
-        alert("নোটিশ মুছতে Developer অনুমতি প্রয়োজন।");
-        return;
-    }
-
-    if (!confirm("এই নোটিশ মুছে ফেলবেন?")) return;
-
-    noticeList = noticeList.filter(n => String(n.id) !== String(id));
-    saveDB();
-    renderNotices();
-    renderDeveloperNoticeManager();
-    alert("নোটিশ মুছে ফেলা হয়েছে।");
-}
-
-/* শুরুতে Developer প্যানেলের নোটিশ তালিকা প্রস্তুত */
-function refreshDeveloperPanel() {
-    if (!developerLoggedIn) return;
-    renderModeratorsList();
-    renderPanelUsersList();
-    renderDeveloperNoticeManager();
-    renderStats();
-}
-
-/* ডেটা লোড */
-updateUI();
+document.getElementById("year").textContent=new Date().getFullYear();
+renderAll();
 </script>
-
 </body>
-                            </html>
+    </html>
