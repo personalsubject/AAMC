@@ -3,287 +3,330 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Phone to TV Live Camera</title>
-  <!-- PeerJS ফ্রি লাইব্রেরি -->
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <title>ফারিয়ার জন্য সারপ্রাইজ! ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
     body {
-      background: #0f172a;
-      color: #f8fafc;
+      min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      transition: background 1s ease;
+      color: #ffffff;
       text-align: center;
       padding: 20px;
+      position: relative;
     }
-    h1 { margin-bottom: 10px; font-size: 1.8rem; color: #38bdf8; }
-    p { margin-bottom: 20px; color: #94a3b8; font-size: 1rem; }
-    .btn-group { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
-    button {
-      padding: 12px 22px;
-      font-size: 1rem;
-      font-weight: bold;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: transform 0.1s, opacity 0.2s;
+
+    /* ভাসমান ইমোজি অ্যানিমেশন */
+    .floating-emoji {
+      position: absolute;
+      bottom: -60px;
+      font-size: 2rem;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.85;
+      pointer-events: none;
+      z-index: 1;
     }
-    button:active { transform: scale(0.96); }
-    .btn-live { background: #ef4444; color: white; font-size: 1.2rem; padding: 16px 32px; }
-    .btn-view { background: #22c55e; color: white; font-size: 1.2rem; padding: 16px 32px; }
-    .btn-tool { background: #0284c7; color: white; }
-    .btn-tool.off { background: #64748b; }
-    .btn-back { background: #334155; color: white; }
-    .hidden { display: none !important; }
-    #code-box {
-      font-size: 2.3rem;
-      letter-spacing: 6px;
-      font-weight: bold;
-      background: #1e293b;
-      padding: 12px 28px;
-      border-radius: 12px;
-      border: 2px solid #38bdf8;
-      margin: 12px 0;
-      color: #38bdf8;
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
     }
-    input {
-      padding: 14px;
-      font-size: 1.5rem;
-      text-align: center;
-      border-radius: 10px;
-      border: 2px solid #475569;
-      background: #1e293b;
-      color: white;
-      width: 220px;
-      margin-bottom: 12px;
-      letter-spacing: 4px;
-    }
-    video {
+
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
       width: 100%;
-      max-width: 900px;
-      max-height: 62vh;
-      background: black;
-      border-radius: 12px;
-      margin-top: 12px;
-      border: 2px solid #334155;
-      object-fit: cover;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
+      padding: 40px 28px;
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      border: 2px solid rgba(255,255,255,0.3);
     }
-    .status-text { margin-top: 10px; color: #facc15; font-weight: bold; font-size: 0.95rem; }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      line-height: 1.3;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    p {
+      font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+
+    .big-emoji {
+      font-size: clamp(3.5rem, 10vw, 5.5rem);
+      display: inline-block;
+      margin-bottom: 14px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-18px) scale(1.1); }
+    }
+
+    /* স্লাইড টেক্সট অ্যানিমেশন */
+    .animate-in {
+      animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.7) translateY(30px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .btn-start {
+      margin-top: 24px;
+      padding: 16px 42px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      background: #ffffff;
+      color: #ff4757;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-start:hover { transform: scale(1.06); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+
+    .controls {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-small {
+      padding: 10px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid rgba(255,255,255,0.6);
+      border-radius: 30px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      cursor: pointer;
+    }
+    .btn-small:hover { background: rgba(255,255,255,0.35); }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 24px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      transition: width linear;
+    }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <!-- হোম স্ক্রিন -->
-  <div id="home-screen">
-    <h1>মোবাইল টু টিভি লাইভ</h1>
-    <p>ফোনে <b>Live</b> এবং টিভিতে <b>View</b> চাপো</p>
-    <div class="btn-group">
-      <button class="btn-live" onclick="startLive()">🔴 Live (ফোন)</button>
-      <button class="btn-view" onclick="startView()">📺 View (টিভি)</button>
-    </div>
+  <!-- শুরু করার স্ক্রিন -->
+  <div id="start-screen" class="container animate-in">
+    <div class="big-emoji">🎁</div>
+    <h1>হেই ফারিয়া!</h1>
+    <p>তোমার জন্য একটা ছোট্ট সারপ্রাইজ ও মজার শো রেডি আছে!</p>
+    <button class="btn-start" onclick="startShow()">▶ শুরু করো</button>
   </div>
 
-  <!-- ফোনের Live স্ক্রিন -->
-  <div id="live-screen" class="hidden">
-    <h1>ক্যামেরা লাইভ চলছে</h1>
-    <p>টিভিতে এই কোডটি লিখে Connect চাপো:</p>
-    <div id="code-box">----</div>
-    <div id="live-status" class="status-text">ক্যামেরা ও সার্ভার চালু হচ্ছে...</div>
-    
-    <video id="local-video" autoplay playsinline muted></video>
-    
-    <div class="btn-group">
-      <button class="btn-tool" id="switch-cam-btn" onclick="switchCamera()">🔄 ক্যামেরা ঘোরাও</button>
-      <button class="btn-tool" id="audio-btn" onclick="toggleAudio()">🎤 অডিও: চালু</button>
-      <button class="btn-back" onclick="location.reload()">ফিরে যাও</button>
+  <!-- স্লাইড স্ক্রিন -->
+  <div id="slide-screen" class="container hidden">
+    <div id="slide-content">
+      <div id="slide-emoji" class="big-emoji">😊</div>
+      <h1 id="slide-title">ফারিয়া কেমন আছো?</h1>
+      <p id="slide-text">আশা করি একদম ফাটাফাটি আছো!</p>
     </div>
-  </div>
 
-  <!-- টিভির View স্ক্রিন -->
-  <div id="view-screen" class="hidden">
-    <h1>টিভিতে দেখো (View)</h1>
-    <p>ফোনে দেখানো ৪ ডিজিটের কোডটি দাও:</p>
-    <input type="text" id="join-code" maxlength="4" placeholder="1234" inputmode="numeric">
-    <br>
-    <button class="btn-view" onclick="connectToLive()">কানেক্ট করো</button>
-    <div id="view-status" class="status-text"></div>
-    
-    <video id="remote-video" autoplay playsinline controls></video>
-    
-    <div class="btn-group">
-      <button class="btn-tool" onclick="openFullscreen()">⛶ ফুলস্ক্রিন</button>
-      <button class="btn-back" onclick="location.reload()">ফিরে যাও</button>
+    <div class="progress-bar">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-small" id="voice-btn" onclick="toggleVoice()">🔊 ভয়েস: চালু</button>
+      <button class="btn-small" onclick="nextSlide()">⏭ পরের স্লাইড</button>
+      <button class="btn-small" onclick="restartShow()">🔄 আবার দেখো</button>
     </div>
   </div>
 
   <script>
-    let peer = null;
-    let localStream = null;
-    let currentCall = null;
-    let currentFacingMode = 'user'; // 'user' = ফ্রন্ট, 'environment' = ব্যাক
-    let isAudioEnabled = true;
-    const prefix = "nahid-tv-cam-";
+    // স্লাইডগুলোর লিস্ট (এখানে তুমি চাইলে নিজের মতো আরও কৌতুক বা লেখা যোগ করতে পারবে)
+    const slides = [
+      {
+        emoji: "👋",
+        title: "হ্যালো ফারিয়া! কেমন আছো?",
+        text: "আজকে কোনো পড়াশোনা না, কোনো রাগ না—শুধু হাসি আর মজা!",
+        voice: "হ্যালো ফারিয়া! কেমন আছো? আজকে কোনো পড়াশোনা না, কোনো রাগ না, শুধু হাসি আর মজা!",
+        bg: "linear-gradient(135deg, #ff6b6b, #ff9f43)",
+        duration: 5500
+      },
+      {
+        emoji: "😂",
+        title: "ফারিয়ার জন্য একটা জোকস!",
+        text: "একদিন একটা মশা ফারিয়াকে কামড় দিতে গিয়ে জ্ঞান হারিয়ে ফেলল! কেন জানো? কারণ ফারিয়া এতই মিষ্টি যে মশার ডায়াবেটিস হয়ে গেছে!",
+        voice: "ফারিয়ার জন্য একটা জোকস! একদিন একটা মশা ফারিয়াকে কামড় দিতে গিয়ে জ্ঞান হারিয়ে ফেলল! কেন জানো? কারণ ফারিয়া এতই মিষ্টি যে মশার ডায়াবেটিস হয়ে গেছে!",
+        bg: "linear-gradient(135deg, #5f27cd, #ff6b81)",
+        duration: 8500
+      },
+      {
+        emoji: "👑",
+        title: "বাড়ির আসল বস কে?",
+        text: "সবাই ভাবে বড়রাই বস... কিন্তু আসলে রিমোট আর চিপসের প্যাকেটের আসল মালিক কিন্তু ফারিয়া!",
+        voice: "বাড়ির আসল বস কে? সবাই ভাবে বড়রাই বস, কিন্তু আসলে রিমোট আর চিপসের প্যাকেটের আসল মালিক কিন্তু ফারিয়া!",
+        bg: "linear-gradient(135deg, #0abde3, #10ac84)",
+        duration: 7500
+      },
+      {
+        emoji: "🤣",
+        title: "আরেকটা ছোট্ট কৌতুক!",
+        text: "শিক্ষক বললেন: বলো তো, 'ভালো' শব্দটার বিপরীত কী? ছাত্র বলল: 'খারাপ'। শিক্ষক: বাহ! আর 'ফারিয়ার রাগ' এর বিপরীত? ছাত্র: 'একটা আইসক্রিম'!",
+        voice: "আরেকটা ছোট্ট কৌতুক! শিক্ষক বললেন: বলো তো, ভালো শব্দটার বিপরীত কী? ছাত্র বলল: খারাপ। শিক্ষক বললেন: বাহ! আর ফারিয়ার রাগের বিপরীত? ছাত্র বলল: একটা আইসক্রিম!",
+        bg: "linear-gradient(135deg, #f368e0, #ff9f43)",
+        duration: 9500
+      },
+      {
+        emoji: "🌟",
+        title: "সবসময় এমনই হাসিখুশি থেকো!",
+        text: "তুমি শুধু আমার বোন না, আমাদের সবার আনন্দের কারণ। ফারিয়া, তোমার হাসিটা যেন কখনোই না হারায়!",
+        voice: "সবসময় এমনই হাসিখুশি থেকো! তুমি শুধু আমার বোন না, আমাদের সবার আনন্দের কারণ। ফারিয়া, তোমার হাসিটা যেন কখনোই না হারায়!",
+        bg: "linear-gradient(135deg, #2e86de, #48dbfb)",
+        duration: 8000
+      },
+      {
+        emoji: "🎉",
+        title: "ইয়াাহু! শো শেষ!",
+        text: "কেমন লাগলো ফারিয়া? ভালো লাগলে এখন একটা বড় করে হাসি দাও! 😄",
+        voice: "ইয়াাহু! শো শেষ! কেমন লাগলো ফারিয়া? ভালো লাগলে এখন একটা বড় করে হাসি দাও!",
+        bg: "linear-gradient(135deg, #ee5253, #feca57)",
+        duration: 6500
+      }
+    ];
 
-    function generateCode() {
-      return Math.floor(1000 + Math.random() * 9000).toString();
+    let currentIndex = 0;
+    let slideTimer = null;
+    let voiceEnabled = true;
+
+    // ভাসমান ইমোজি তৈরি করা
+    function createFloatingEmojis() {
+      const emojis = ["✨", "💖", "🎉", "😂", "🌟", "🎈", "😄", "🍭"];
+      setInterval(() => {
+        const el = document.createElement("div");
+        el.className = "floating-emoji";
+        el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (4 + Math.random() * 4) + "s";
+        el.style.fontSize = (1.5 + Math.random() * 2) + "rem";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 8000);
+      }, 650);
     }
 
-    // ক্যামেরা ও মাইক্রোফোন চালু করা
-    async function getMediaStream() {
-      return await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: currentFacingMode },
-        audio: true
-      });
-    }
+    // বাংলা ভয়েস প্লে করা
+    function speakText(text) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel(); // আগের ভয়েস থামানো
 
-    // ১. Live মোড (ফোন)
-    async function startLive() {
-      document.getElementById('home-screen').classList.add('hidden');
-      document.getElementById('live-screen').classList.remove('hidden');
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'bn-BD'; // বাংলাদেশী বাংলা
+      utterance.rate = 0.95;    // একটু স্বাভাবিক গতি
+      utterance.pitch = 1.05;
 
-      const code = generateCode();
-      document.getElementById('code-box').innerText = code;
-
-      try {
-        localStream = await getMediaStream();
-        document.getElementById('local-video').srcObject = localStream;
-      } catch (err) {
-        document.getElementById('live-status').innerText = "ক্যামেরা বা মাইক্রোফোন পারমিশন পাওয়া যায়নি!";
-        return;
+      // ব্রাউজারে বাংলা ভয়েস থাকলে সেটি সিলেক্ট করা
+      const voices = window.speechSynthesis.getVoices();
+      const banglaVoice = voices.find(v => v.lang.includes('bn'));
+      if (banglaVoice) {
+        utterance.voice = banglaVoice;
       }
 
-      peer = new Peer(prefix + code);
-
-      peer.on('open', () => {
-        document.getElementById('live-status').innerText = "রেডি! টিভি থেকে কানেক্ট করার অপেক্ষায়...";
-      });
-
-      peer.on('call', (call) => {
-        currentCall = call;
-        call.answer(localStream);
-        document.getElementById('live-status').innerText = "টিভি কানেক্ট হয়েছে! লাইভ চলছে ✅";
-      });
-
-      peer.on('error', (err) => {
-        document.getElementById('live-status').innerText = "সমস্যা হয়েছে: " + err.type;
-      });
+      window.speechSynthesis.speak(utterance);
     }
 
-    // ফ্রন্ট ও ব্যাক ক্যামেরা পরিবর্তন
-    async function switchCamera() {
-      if (!localStream) return;
-      currentFacingMode = (currentFacingMode === 'user') ? 'environment' : 'user';
+    function startShow() {
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("slide-screen").classList.remove("hidden");
+      currentIndex = 0;
+      createFloatingEmojis();
+      showSlide(currentIndex);
+    }
 
-      // আগের ভিডিও ট্র্যাক বন্ধ করা
-      localStream.getVideoTracks().forEach(track => track.stop());
+    function showSlide(index) {
+      clearTimeout(slideTimer);
+      const slide = slides[index];
 
-      try {
-        const newStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: currentFacingMode },
-          audio: true
-        });
+      // ব্যাকগ্রাউন্ড কালার পরিবর্তন
+      document.body.style.background = slide.bg;
 
-        const newVideoTrack = newStream.getVideoTracks()[0];
+      // অ্যানিমেশন রিসেট করে নতুন টেক্সট বসানো
+      const content = document.getElementById("slide-content");
+      content.classList.remove("animate-in");
+      void content.offsetWidth; // reflow trigger
+      content.classList.add("animate-in");
 
-        // অডিও অবস্থা আগের মতো রাখা
-        const newAudioTrack = newStream.getAudioTracks()[0];
-        newAudioTrack.enabled = isAudioEnabled;
+      document.getElementById("slide-emoji").innerText = slide.emoji;
+      document.getElementById("slide-title").innerText = slide.title;
+      document.getElementById("slide-text").innerText = slide.text;
 
-        // লোকাল প্রিভিউ আপডেট
-        localStream = newStream;
-        document.getElementById('local-video').srcObject = localStream;
+      // প্রগ্রেস বার অ্যানিমেশন
+      const bar = document.getElementById("progress-fill");
+      bar.style.transition = "none";
+      bar.style.width = "0%";
+      setTimeout(() => {
+        bar.style.transition = `width ${slide.duration}ms linear`;
+        bar.style.width = "100%";
+      }, 50);
 
-        // টিভিতে চলমান কলে নতুন ক্যামেরা ট্র্যাক পাঠানো (রিলোড ছাড়াই)
-        if (currentCall && currentCall.peerConnection) {
-          const senders = currentCall.peerConnection.getSenders();
-          const videoSender = senders.find(s => s.track && s.track.kind === 'video');
-          const audioSender = senders.find(s => s.track && s.track.kind === 'audio');
-          if (videoSender) videoSender.replaceTrack(newVideoTrack);
-          if (audioSender) audioSender.replaceTrack(newAudioTrack);
-        }
-      } catch (err) {
-        document.getElementById('live-status').innerText = "ক্যামেরা ঘোরানো যায়নি!";
+      // ভয়েস প্লে
+      speakText(slide.voice);
+
+      // অটোমেটিক পরের স্লাইডে যাওয়া (শেষ স্লাইডে থামবে)
+      if (index < slides.length - 1) {
+        slideTimer = setTimeout(() => {
+          currentIndex++;
+          showSlide(currentIndex);
+        }, slide.duration);
       }
     }
 
-    // অডিও অন/অফ (Mute / Unmute)
-    function toggleAudio() {
-      if (!localStream) return;
-      isAudioEnabled = !isAudioEnabled;
-      localStream.getAudioTracks().forEach(track => {
-        track.enabled = isAudioEnabled;
-      });
-
-      const btn = document.getElementById('audio-btn');
-      if (isAudioEnabled) {
-        btn.innerText = "🎤 অডিও: চালু";
-        btn.classList.remove('off');
+    function nextSlide() {
+      if (currentIndex < slides.length - 1) {
+        currentIndex++;
       } else {
-        btn.innerText = "🔇 অডিও: বন্ধ";
-        btn.classList.add('off');
+        currentIndex = 0;
       }
+      showSlide(currentIndex);
     }
 
-    // ২. View মোড (টিভি)
-    function startView() {
-      document.getElementById('home-screen').classList.add('hidden');
-      document.getElementById('view-screen').classList.remove('hidden');
+    function restartShow() {
+      currentIndex = 0;
+      showSlide(currentIndex);
     }
 
-    function connectToLive() {
-      const code = document.getElementById('join-code').value.trim();
-      if (code.length !== 4) {
-        document.getElementById('view-status').innerText = "সঠিক ৪ ডিজিটের কোড দাও!";
-        return;
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      const btn = document.getElementById("voice-btn");
+      if (voiceEnabled) {
+        btn.innerText = "🔊 ভয়েস: চালু";
+        speakText(slides[currentIndex].voice);
+      } else {
+        btn.innerText = "🔇 ভয়েস: বন্ধ";
+        window.speechSynthesis.cancel();
       }
-
-      document.getElementById('view-status').innerText = "কানেক্ট হচ্ছে...";
-      peer = new Peer();
-
-      peer.on('open', () => {
-        const call = peer.call(prefix + code, createEmptyStream());
-
-        call.on('stream', (remoteStream) => {
-          const video = document.getElementById('remote-video');
-          video.srcObject = remoteStream;
-          document.getElementById('view-status').innerText = "লাইভ কানেক্ট হয়েছে! ✅";
-        });
-
-        call.on('error', () => {
-          document.getElementById('view-status').innerText = "কানেক্ট করা যায়নি। কোডটি চেক করো।";
-        });
-      });
-
-      peer.on('error', () => {
-        document.getElementById('view-status').innerText = "ফোন পাওয়া যায়নি বা কোড ভুল!";
-      });
-    }
-
-    // টিভিতে ফুলস্ক্রিন করা
-    function openFullscreen() {
-      const video = document.getElementById('remote-video');
-      if (video.requestFullscreen) {
-        video.requestFullscreen();
-      } else if (video.webkitRequestFullscreen) {
-        video.webkitRequestFullscreen();
-      }
-    }
-
-    function createEmptyStream() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 1;
-      canvas.height = 1;
-      const stream = canvas.captureStream(1);
-      // অডিও রিসিভ করার জন্য একটি মিউটেড ডামি অডিও ট্র্যাক
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const dst = ctx.createMediaStreamDestination();
-      stream.addTrack(dst.stream.getAudioTracks()[0]);
-      return stream;
     }
   </script>
-
 </body>
 </html>
